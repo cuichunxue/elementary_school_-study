@@ -2,6 +2,7 @@ import { h, toast } from './ui.js';
 import * as store from './store.js';
 import { play, toggleMute } from './audio.js';
 import { ANIMALS } from './data/animals.js';
+import { ARCADE, arcadeFor } from './data/arcade.js';
 import { shuffle } from './data/math.js';
 import catchGame from './games/catch.js';
 import candle from './games/candle.js';
@@ -13,8 +14,10 @@ import quiz, { runQuiz } from './games/quiz.js';
 const GAMES = [catchGame, candle, kanji, quiz, spell, clock];
 const { state } = store, app = document.getElementById('app'), mute = document.getElementById('mute');
 let cleanup = () => {}, subject = 'すべて';
-const SUBJECTS = ['すべて', '算数', '国語', '理科・社会', '英語'];
+const SUBJECTS = ['すべて', '算数', '国語', '理科・社会', '英語', 'タイピング', '総合'];
+const inSubject = s => subject === 'すべて' || s === subject || (s === '理科' && subject === '理科・社会');
 const label = s => s === '理科・社会' && state.grade < 3 ? '生活' : s;
+const chipLabel = s => s === '理科・社会' && state.grade < 3 ? '生活・理科' : s;
 // 日付できまる「きょうの1本」。まいにち入れかわる
 const daily = () => { const d = new Date(); return GAMES[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % GAMES.length]; };
 const stars = n => h('span', { class: 'stars', role: 'img', 'aria-label': `ほし ${n}つ` }, '★'.repeat(n), h('i', {}, '★'.repeat(3 - n)));
@@ -42,15 +45,20 @@ function farm() {
 }
 function home() {
   const t = state.grade ? store.today() : null, n = store.streak();
-  const pick = daily();
+  const pick = daily(), big = arcadeFor(state.grade).filter(g => inSubject(g.subject)), mini = GAMES.filter(g => inSubject(g.subject));
   view(farm(), gradePicker(), ...(!state.grade ? [] : [
     h('section', { class: 'daily', style: `--c:${pick.color}` }, h('span', { class: 'art', 'aria-hidden': 'true' }, pick.icon),
       h('div', {}, h('small', {}, 'きょうの 1本'), h('h2', {}, pick.title), h('p', {}, pick.lead)),
       h('div', { class: 'row' }, h('a', { class: 'btn primary', href: `#/play/${pick.id}` }, 'あそぶ'),
         h('button', { class: 'btn', type: 'button', onclick: () => { location.hash = `#/play/${shuffle(GAMES)[0].id}`; } }, 'おまかせ'))),
     h('div', { class: 'chips', role: 'group', 'aria-label': 'きょうか' }, SUBJECTS.map(x => h('button', { type: 'button', 'aria-pressed': String(subject === x), onclick: () => {
-      subject = x; play('tap'); const y = scrollY; home(); scrollTo(0, y); [...app.querySelectorAll('.chips button')][SUBJECTS.indexOf(x)].focus({ preventScroll: true }); } }, label(x)))),
-    h('section', { class: 'games', 'aria-label': 'ゲーム' }, GAMES.filter(g => subject === 'すべて' || g.subject === subject).map(g => {
+      subject = x; play('tap'); const y = scrollY; home(); scrollTo(0, y); [...app.querySelectorAll('.chips button')][SUBJECTS.indexOf(x)].focus({ preventScroll: true }); } }, chipLabel(x)))),
+    big.length > 0 && h('h2', { class: 'shelf' }, 'ぼうけんゲーム'),
+    big.length > 0 && h('section', { class: 'games', 'aria-label': 'ぼうけんゲーム' }, big.map(g => h('a', { class: 'game adv', href: `#/arcade/${g.id}` },
+      h('img', { src: `arcade/thumbs/${g.id}.webp`, alt: '', width: 480, height: 360, loading: 'lazy' }),
+      h('span', { class: 'body' }, h('small', {}, `${g.subject}・${g.from === g.to ? `${g.from}年生` : `${g.from}〜${g.to}年生`}`), h('b', {}, g.title), h('span', {}, g.lead))))),
+    mini.length > 0 && h('h2', { class: 'shelf' }, 'ミニゲーム'),
+    mini.length > 0 && h('section', { class: 'games', 'aria-label': 'ミニゲーム' }, mini.map(g => {
       const b = state.best[`${g.id}:${state.grade}`];
       return h('a', { class: 'game', href: `#/play/${g.id}`, style: `--c:${g.color}` }, h('span', { class: 'art', 'aria-hidden': 'true' }, g.icon),
         h('span', { class: 'body' }, h('small', {}, label(g.subject)), h('b', {}, g.title), h('span', {}, g.lead), stars(b?.stars || 0)));
@@ -58,7 +66,21 @@ function home() {
     h('section', { class: 'panel' }, h('h2', {}, 'きょうの ミッション'), n > 0 && h('p', {}, `${n}日 れんぞくで がんばっているよ！`),
       h('ul', { class: 'missions' }, store.MISSIONS.map(m => { const done = t.done.includes(m.id);
         return h('li', { class: done ? 'done' : '' }, h('span', {}, m.text), h('b', {}, done ? 'できた！' : `${Math.min(m.now(t), m.goal)}/${m.goal}`)); })),
-      h('p', { class: 'note' }, `1つ できると えさ ${store.MISSION_FEED}こ`))]));
+      h('p', { class: 'note' }, `1つ できると えさ ${store.MISSION_FEED}こ。ミッションと えさは「ミニゲーム」で たまるよ。`))].filter(Boolean)));
+}
+// ぼうけんゲームは iframe で全画面表示する（元のゲームのファイルには手を入れない）
+function arcade(id) {
+  const g = ARCADE.find(x => x.id === id);
+  if (!g) { location.hash = '#/'; return; }
+  const frame = h('iframe', { src: `arcade/games/${g.id}/index.html`, title: g.title, allow: 'autoplay; fullscreen' });
+  frame.addEventListener('load', () => {
+    const w = frame.contentWindow; if (!w) return;
+    try { if (w.navigator.audioSession) w.navigator.audioSession.type = 'playback'; } catch { /* iPhone以外は不要 */ }
+    w.focus();
+  });
+  view(h('section', { class: 'player' }, h('div', { class: 'player-bar' }, h('a', { class: 'btn small', href: '#/' }, 'もどる'), h('b', {}, g.title)), frame));
+  document.body.classList.add('playing');
+  cleanup = () => { document.body.classList.remove('playing'); frame.remove(); };
 }
 function result(title, r, id, again) {
   const out = id ? store.recordGame(id, r) : null; play('clear');
@@ -111,13 +133,14 @@ function parents() {
       ? h('table', {}, h('tr', {}, h('th', {}, '教科'), h('th', {}, '正解 / 解答'), h('th', {}, '正答率')), Object.entries(state.stats).map(([k, s]) => h('tr', {}, h('td', {}, k), h('td', {}, `${s.correct} / ${s.total}`), h('td', {}, `${Math.round(s.correct / s.total * 100)}%`))))
       : h('p', {}, 'まだ記録がありません。'),
     h('h2', {}, '最近7日間'), h('table', {}, h('tr', {}, h('th', {}, '日付'), h('th', {}, '解いた数'), h('th', {}, '正解')), days.map(d => h('tr', {}, h('td', {}, d.label), h('td', {}, d.total), h('td', {}, d.correct)))),
-    h('h2', {}, '記録の保存について'), h('p', {}, '学習記録はこの端末のブラウザの中だけに保存され、外部には送信されません。ブラウザのデータを消すと記録も消えます。文字の表示には Google Fonts を利用しています。'),
-    h('button', { class: 'btn', type: 'button', onclick: () => { if (confirm('学習記録と動物をすべて消します。元に戻せません。よろしいですか？')) { store.reset(); location.hash = '#/'; } } }, '記録をすべて消す')));
+    h('h2', {}, '記録の保存について'), h('p', {}, '学習記録はこの端末のブラウザの中だけに保存され、外部には送信されません。「ぼうけんゲーム」の進みぐあいは各ゲームが別に保存しており、上の表や下のボタンの対象外です。ブラウザのデータを消すと記録も消えます。文字の表示には Google Fonts を利用しています。'),
+    h('h2', {}, '使っている素材'), h('p', {}, '漢字の書き順データ：KanjiVG © Ulrich Apel（CC BY-SA 3.0）。3D表示：Three.js（MIT License）。'),
+    h('button', { class: 'btn', type: 'button', onclick: () => { if (confirm('ミニゲームの学習記録と動物をすべて消します。元に戻せません。よろしいですか？')) { store.reset(); location.hash = '#/'; } } }, 'ミニゲームの記録をすべて消す')));
 }
 function route() {
   cleanup(); cleanup = () => {};
   const [, page, id] = location.hash.split('/');
-  if (page === 'play') game(id); else if (page === 'zukan') zukan(); else if (page === 'review') review(); else if (page === 'parents') parents(); else home();
+  if (page === 'play') game(id); else if (page === 'arcade') arcade(id); else if (page === 'zukan') zukan(); else if (page === 'review') review(); else if (page === 'parents') parents(); else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();

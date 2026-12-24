@@ -13,6 +13,13 @@
 
 ほかに、日替わりの「きょうの1本」、おまかせ、教科での絞り込み、にがてノート（まちがいの復習）、きょうのミッション、どうぶつずかん、保護者向けの学習記録があります。
 
+## ぼうけんゲーム
+
+[Mini Game Arcade](https://cuichunxue.github.io/Mini_game/#/find?k=a) の「小学生の学習」カテゴリの10本だけを `arcade/` に収録しています（`cuichunxue/Mini_game` の `add-game-portal` ブランチ、コミット `ef6ffaf` から無改変でコピー）。一覧は `js/data/arcade.js` で、選んだ学年に合うものが表示されます。進みぐあいは各ゲームが別に保存し、えさやミッションには連動しません。
+
+- `arcade/games/shared/three.min.js`: Three.js（MIT License）
+- `arcade/games/kanji-magic-king/strokes.js`: KanjiVG © Ulrich Apel（CC BY-SA 3.0）を加工したもの
+
 ## 動かす
 
 ビルドも依存パッケージも不要です（ES Modules のため、ファイルを直接開くのではなくサーバー経由で開きます）。
