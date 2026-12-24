@@ -97,6 +97,10 @@ footer a{display:inline-block;padding:10px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 4px;border-bottom:1px solid #d9cbb2}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,150%);visibility:hidden;width:max-content;max-width:92vw;background:var(--ink);color:#fff;border-radius:12px;padding:12px 20px;transition:transform .25s,visibility .25s}
 #toast.show{transform:translate(-50%,0);visibility:visible}
-@media(max-width:700px){.games{grid-template-columns:1fr 1fr;gap:10px}.grades{grid-template-columns:repeat(3,1fr)}.art{height:84px;font-size:48px}.game .body{padding:8px 10px 10px;font-size:.88rem}.farm{min-height:330px}.barn{width:96px;height:60px;bottom:22%}}
-@media(max-width:480px){.bar{padding:6px 10px}.bar nav{width:100%;justify-content:space-between}}
+.grades b{font:400 1.4rem/1 var(--display);margin-right:3px}
+.daily{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px 16px}
+.daily .art{width:84px;height:84px;font-size:48px;border-radius:50%;border:3px solid var(--ink)}.daily>div:nth-child(2){flex:1;min-width:170px}.daily small{font-weight:800;color:var(--barn)}.daily h2,.daily p{margin:0}.daily .row{margin:4px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}.chips button{min-height:44px;padding:4px 16px;border:3px solid var(--ink);border-radius:99px;background:var(--card);font-weight:800}.chips [aria-pressed=true]{background:var(--ink);color:var(--yolk)}
+@media(max-width:700px){.games{grid-template-columns:1fr 1fr;gap:10px}.grades{gap:6px}.grades button{font-size:.75rem;line-height:1.2;padding:6px 0}.grades b{display:block;margin:0}.daily .row{width:100%}.daily .btn{flex:1}.art{height:84px;font-size:48px}.game .body{padding:8px 10px 10px;font-size:.88rem}.farm{min-height:330px}.barn{width:96px;height:60px;bottom:22%}}
+@media(max-width:480px){.bar nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--card);border-top:3px solid var(--ink);padding:4px 8px env(safe-area-inset-bottom);justify-content:space-around}body{padding-bottom:58px}#toast{bottom:76px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.candle.out .flame{opacity:0}}

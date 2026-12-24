@@ -12,7 +12,11 @@ import quiz, { runQuiz } from './games/quiz.js';
 
 const GAMES = [catchGame, candle, kanji, quiz, spell, clock];
 const { state } = store, app = document.getElementById('app'), mute = document.getElementById('mute');
-let cleanup = () => {};
+let cleanup = () => {}, subject = 'すべて';
+const SUBJECTS = ['すべて', '算数', '国語', '理科・社会', '英語'];
+const label = s => s === '理科・社会' && state.grade < 3 ? '生活' : s;
+// 日付できまる「きょうの1本」。まいにち入れかわる
+const daily = () => { const d = new Date(); return GAMES[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % GAMES.length]; };
 const stars = n => h('span', { class: 'stars', role: 'img', 'aria-label': `ほし ${n}つ` }, '★'.repeat(n), h('i', {}, '★'.repeat(3 - n)));
 
 function chrome() {
@@ -24,7 +28,7 @@ const view = (...kids) => { app.replaceChildren(...kids); chrome(); };
 
 function gradePicker() {
   return h('div', { class: 'grades', role: 'group', 'aria-label': 'がくねん' }, [1, 2, 3, 4, 5, 6].map(g =>
-    h('button', { type: 'button', 'aria-pressed': String(state.grade === g), onclick: () => { state.grade = g; store.save(); play('tap'); home(); } }, `${g}年生`)));
+    h('button', { type: 'button', 'aria-pressed': String(state.grade === g), onclick: () => { state.grade = g; store.save(); play('tap'); home(); } }, h('b', {}, g), '年生')));
 }
 function farm() {
   const mine = state.animals.map(i => ANIMALS[i]).filter(Boolean), show = mine.slice(-12);
@@ -38,11 +42,18 @@ function farm() {
 }
 function home() {
   const t = state.grade ? store.today() : null, n = store.streak();
+  const pick = daily();
   view(farm(), gradePicker(), ...(!state.grade ? [] : [
-    h('section', { class: 'games', 'aria-label': 'ゲーム' }, GAMES.map(g => {
+    h('section', { class: 'daily', style: `--c:${pick.color}` }, h('span', { class: 'art', 'aria-hidden': 'true' }, pick.icon),
+      h('div', {}, h('small', {}, 'きょうの 1本'), h('h2', {}, pick.title), h('p', {}, pick.lead)),
+      h('div', { class: 'row' }, h('a', { class: 'btn primary', href: `#/play/${pick.id}` }, 'あそぶ'),
+        h('button', { class: 'btn', type: 'button', onclick: () => { location.hash = `#/play/${shuffle(GAMES)[0].id}`; } }, 'おまかせ'))),
+    h('div', { class: 'chips', role: 'group', 'aria-label': 'きょうか' }, SUBJECTS.map(x => h('button', { type: 'button', 'aria-pressed': String(subject === x), onclick: () => {
+      subject = x; play('tap'); const y = scrollY; home(); scrollTo(0, y); [...app.querySelectorAll('.chips button')][SUBJECTS.indexOf(x)].focus({ preventScroll: true }); } }, label(x)))),
+    h('section', { class: 'games', 'aria-label': 'ゲーム' }, GAMES.filter(g => subject === 'すべて' || g.subject === subject).map(g => {
       const b = state.best[`${g.id}:${state.grade}`];
       return h('a', { class: 'game', href: `#/play/${g.id}`, style: `--c:${g.color}` }, h('span', { class: 'art', 'aria-hidden': 'true' }, g.icon),
-        h('span', { class: 'body' }, h('small', {}, g.id === 'quiz' && state.grade < 3 ? '生活' : g.subject), h('b', {}, g.title), h('span', {}, g.lead), stars(b?.stars || 0)));
+        h('span', { class: 'body' }, h('small', {}, label(g.subject)), h('b', {}, g.title), h('span', {}, g.lead), stars(b?.stars || 0)));
     })),
     h('section', { class: 'panel' }, h('h2', {}, 'きょうの ミッション'), n > 0 && h('p', {}, `${n}日 れんぞくで がんばっているよ！`),
       h('ul', { class: 'missions' }, store.MISSIONS.map(m => { const done = t.done.includes(m.id);
