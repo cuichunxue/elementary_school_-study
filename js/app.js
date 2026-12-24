@@ -1,5 +1,5 @@
-import { h } from './ui.js';
-import { ARCADE, arcadeFor } from './data/arcade.js';
+import { h } from './ui.js?v=2';
+import { ARCADE, arcadeFor } from './data/arcade.js?v=2';
 
 const KEY = 'tamagoSchool.v1', app = document.getElementById('app');
 const SUBJECTS = ['すべて', '算数', '国語', '理科', 'タイピング', '総合'];

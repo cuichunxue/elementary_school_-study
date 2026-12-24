@@ -13,6 +13,8 @@
 
 GitHub Pages は Settings → Pages → Deploy from a branch でこのブランチの `/ (root)` を選ぶと公開できます。
 
+`css/` や `js/` を変えたら、`index.html` と `js/app.js` にある `?v=番号` をすべて同じ新しい番号に上げてください（古いファイルが端末に残り、画面が出なくなるのを防ぎます）。
+
 ## 構成
 
 - `js/data/arcade.js`: ゲームの一覧（教科・対象学年）
