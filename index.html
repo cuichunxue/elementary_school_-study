@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>たまごスクール｜あそんで まなぶ ぼくじょう</title>
+<meta name="description" content="小学1〜6年生のための、ミニゲームで学べる学習サイト。算数・国語・理科・社会・英語。">
+<meta name="theme-color" content="#7cc24a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3c6 0 10 9 10 15a10 10 0 0 1-20 0C6 12 10 3 16 3z' fill='%23ffc928' stroke='%232b1d14' stroke-width='2.5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#/"><span class="logo-egg" aria-hidden="true"></span>たまごスクール</a>
+  <nav aria-label="メニュー">
+    <a href="#/zukan">ずかん</a>
+    <a href="#/review">にがて<span id="wrongCount" class="count" hidden></span></a>
+    <button id="mute" type="button"></button>
+  </nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer><a href="#/parents">おうちの方へ</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>このサイトは JavaScript をオンにしてつかってね。</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
