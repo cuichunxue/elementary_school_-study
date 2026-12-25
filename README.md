@@ -1,8 +1,8 @@
 # たまごスクール
 
-小学1〜6年生が遊びながら学べるゲームを19本集めたサイトです。学年と教科でゲームを選べます。日替わりの「きょうの1本」と「おまかせ」もあります。
+小学1〜6年生が遊びながら学べるゲームを20本集めたサイトです。学年と教科でゲームを選べます。日替わりの「きょうの1本」と「おまかせ」もあります。
 
-ゲームは [Mini Game Arcade](https://cuichunxue.github.io/Mini_game/#/find?k=a) の「小学生の学習」カテゴリの10本（`cuichunxue/Mini_game` の `add-game-portal` ブランチ、コミット `ef6ffaf` から無改変でコピー）と、作者の claude.ai アーティファクトから無改変でコピーした9本です。
+ゲームは [Mini Game Arcade](https://cuichunxue.github.io/Mini_game/#/find?k=a) の「小学生の学習」カテゴリの10本（`cuichunxue/Mini_game` の `add-game-portal` ブランチ、コミット `ef6ffaf` から無改変でコピー）と、作者の claude.ai アーティファクトから無改変でコピーした10本です。
 
 ## 動かす
 
