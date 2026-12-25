@@ -1,5 +1,5 @@
-import { h } from './ui.js?v=7';
-import { ARCADE, arcadeFor } from './data/arcade.js?v=7';
+import { h } from './ui.js?v=8';
+import { ARCADE, arcadeFor } from './data/arcade.js?v=8';
 
 const KEY = 'tamagoSchool.v1', app = document.getElementById('app');
 const SUBJECTS = ['すべて', '算数', '国語', '理科', '社会', '英語', '保健', 'タイピング', '総合'];
@@ -58,10 +58,19 @@ function parents() {
     h('h2', {}, '使っている素材'), h('p', {}, '漢字の書き順データ：KanjiVG © Ulrich Apel（CC BY-SA 3.0）を加工。3D表示：Three.js（MIT License）。'),
     h('a', { class: 'btn', href: '#/' }, 'ホームへ')));
 }
+function terms() {
+  const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
+  app.replaceChildren(h('section', { class: 'panel prose' }, h('h1', {}, '利用条件'),
+    h('p', {}, 'たまごスクールのプログラム、文章、問題、画像、デザインの著作権は cuichunxue にあります。オープンソースではありません。'),
+    h('h2', {}, '自由にできること'), h('p', {}, 'このサイトで遊ぶこと（家庭、学校、学童、塾の授業もふくみます）。このサイトへのリンクや、画面の一部を添えた紹介。'),
+    h('h2', {}, '許可が必要なこと'), h('p', {}, '複製、改変、再配布、別のサイトやアプリへの掲載、販売などの営利利用。法令で認められる利用は制限しません。'),
+    h('h2', {}, 'くわしい条件と相談先'), h('p', {}, link('https://github.com/cuichunxue/elementary_school_-study/blob/HEAD/LICENSE', '利用条件の全文'), '　', link('https://github.com/cuichunxue/elementary_school_-study/blob/HEAD/THIRD_PARTY_NOTICES.md', '他の作者の素材'), '　', link('https://github.com/cuichunxue/elementary_school_-study/issues', '許可の相談（GitHub）')),
+    h('a', { class: 'btn', href: '#/' }, 'ホームへ')));
+}
 function route() {
   cleanup(); cleanup = () => {};
   const [, page, id] = location.hash.split('/');
-  if (page === 'play') player(id); else if (page === 'parents') parents(); else home();
+  if (page === 'play') player(id); else if (page === 'parents') parents(); else if (page === 'terms') terms(); else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();

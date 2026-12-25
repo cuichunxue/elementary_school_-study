@@ -23,7 +23,11 @@ GitHub Pages は Settings → Pages → Deploy from a branch でこのブラン�
 
 選んだ学年と各ゲームの進みぐあいは、ブラウザの localStorage だけに保存します。
 
-## 素材のライセンス
+## ライセンス
+
+Copyright (c) 2026 cuichunxue. All rights reserved. オープンソースではありません。複製・改変・再配布・営利利用には事前の許可が必要です。条件は [LICENSE](LICENSE) を見てください。
+
+次の素材には、それぞれのライセンスが適用されます（[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。
 
 - `arcade/games/shared/three.min.js`: Three.js（MIT License）
 - `arcade/games/kanji-magic-king/strokes.js`: KanjiVG © Ulrich Apel（CC BY-SA 3.0）を加工したもの
