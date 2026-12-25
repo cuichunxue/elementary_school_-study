@@ -1,5 +1,5 @@
-import { h } from './ui.js?v=3';
-import { ARCADE, arcadeFor } from './data/arcade.js?v=3';
+import { h } from './ui.js?v=4';
+import { ARCADE, arcadeFor } from './data/arcade.js?v=4';
 
 const KEY = 'tamagoSchool.v1', app = document.getElementById('app');
 const SUBJECTS = ['すべて', '算数', '国語', '理科', '社会', '英語', '保健', 'タイピング', '総合'];
@@ -53,7 +53,7 @@ function player(id) {
 }
 function parents() {
   app.replaceChildren(h('section', { class: 'panel prose' }, h('h1', {}, 'おうちの方へ'),
-    h('p', {}, 'たまごスクールは、小学1〜6年生が遊びながら学べるゲームを18本集めたサイトです。課金や広告、会員登録はありません。'),
+    h('p', {}, 'たまごスクールは、小学1〜6年生が遊びながら学べるゲームを19本集めたサイトです。課金や広告、会員登録はありません。'),
     h('h2', {}, '記録の保存について'), h('p', {}, '選んだ学年と各ゲームの進みぐあいは、この端末のブラウザの中だけに保存され、外部には送信されません。ブラウザのデータを消すと記録も消えます。文字の表示には Google Fonts を利用しています。'),
     h('h2', {}, '使っている素材'), h('p', {}, '漢字の書き順データ：KanjiVG © Ulrich Apel（CC BY-SA 3.0）を加工。3D表示：Three.js（MIT License）。'),
     h('a', { class: 'btn', href: '#/' }, 'ホームへ')));

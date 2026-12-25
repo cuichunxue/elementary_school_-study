@@ -1,4 +1,4 @@
-// Mini Game Arcade の「小学生の学習」の10本と、追加した8本。
+// Mini Game Arcade の「小学生の学習」の10本と、追加した9本。
 // 本体は arcade/games/<id>/（元のファイルのまま）。from〜to は対象学年。
 export const ARCADE = [
   ['math-adventure-king', 'MATH ADVENTURE KING 3D', '九九で ドラゴンに 勝て', '算数', 3, 3],
@@ -14,6 +14,7 @@ export const ARCADE = [
   ['english-typing-king', 'ENGLISH TYPING KING', '英単語を うって 魔法で たたかおう', '英語', 1, 6],
   ['mental-math-king', '暗算バトルKING 3D', '暗算で モンスターと バトル', '算数', 1, 6],
   ['jiyu-kenkyu-king', '自由研究 KING', 'じっけんして レポートを まとめよう', '理科', 1, 6],
+  ['world-explorer-king', 'WORLD EXPLORER KING', '地球を とびまわって 世界を しろう', '社会', 1, 6],
   ['world-mission-king', 'WORLD MISSION KING 3D', '世界の もんだいを 体験して かんがえる', '社会', 1, 6],
   ['investment-king', 'INVESTMENT KING 3D', 'かくうの 会社に 投資して お金を 学ぶ', '社会', 3, 6],
   ['health-quest-king', 'HEALTH QUEST KING', '食べて 動いて ねて、体と 街を そだてる', '保健', 1, 6],
