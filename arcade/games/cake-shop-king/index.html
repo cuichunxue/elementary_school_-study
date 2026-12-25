@@ -43,12 +43,13 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-act
 .days{display:flex;gap:6px;align-items:flex-end;height:118px}.days div{flex:1;text-align:center;max-width:60px}.days i{display:block;background:var(--mint);border-radius:6px 6px 0 0;min-height:3px}.days .m i{background:#c01f2e}.days em{font-style:normal;font-weight:700;font-size:13px}
 svg{width:100%;display:block}svg line{stroke:#c9a99d;stroke-dasharray:4 4}svg text{font-size:13px;fill:var(--ink)}#dots circle{fill:#f0a5b5}#me{fill:var(--rasp);stroke:#fff;stroke-width:2}mark{background:#ffd23e;border-radius:8px;padding:1px 8px;font-weight:900}
 .split{display:flex;border-radius:10px;overflow:hidden;margin:4px 0 8px}.split i{font-style:normal;font-weight:700;font-size:13px;padding:4px 6px;background:#ffd23e;white-space:nowrap}.split .s1{background:#a9dfe0}
+.flowbar{display:flex;height:30px;border-radius:10px;overflow:hidden;background:#f3ddd6;margin:4px 0 8px}.flowbar i{min-width:0;flex-basis:0!important}.flowt{margin:6px 0 2px}.f-s{--c:#ff9db5}.f-m{--c:#ffb52e}.f-r{--c:#5b9bd8}.f-w{--c:#a77fdc}.f-x{--c:#8d7b72}.f-p{--c:var(--mint)}.flowbar i[class]{background:var(--c)}.flowl{list-style:none;padding:0;margin:0 0 10px}.flowl li{display:flex;gap:8px;align-items:center;padding:3px 0}.flowl li::before{content:"";width:16px;height:16px;border-radius:5px;background:var(--c)}.flowl span{flex:1}.dots{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.dots i{width:12px;height:12px;border-radius:50%;background:var(--mint)}.dots .k{background:#ffb52e}.pos{color:#17695f}
 @media(min-width:680px) and (min-height:420px) and (orientation:landscape),(min-width:900px){body{grid-template:100%/minmax(0,1fr) minmax(340px,400px)}#sheet{max-height:none;height:100%;margin:0 0 0 -18px;border-radius:22px 0 0 22px;padding:24px 22px}#steps li:not(.now){font-size:13px;width:auto;height:auto;padding:2px 7px}#steps .done{color:#fff}#sheet.title{align-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}#bal span{animation:none!important}}
 </style></head><body>
 <main id="stage"><canvas id="gl" aria-label="ケーキ屋さんの3D画面"></canvas><div id="bal"></div><div id="hud"><span id="lv"></span><span id="day"></span><span id="cash"></span><span id="rep"></span><button id="mute" data-a="mute">音 あり</button></div><ol id="steps"></ol><h1 id="logo"><span>CAKE</span> <span>SHOP</span><b>KING</b></h1><i id="wipe"></i><div id="toast" role="status"></div></main>
 <section id="sheet" aria-live="polite"><h1>CAKE SHOP KING</h1><p>お店を じゅんび中…</p></section>
-<script src="gl.js"></script>
+<script src="gl.js?v=2"></script>
 <script>if(!GL.ok)document.getElementById('sheet').innerHTML='<h1>CAKE SHOP KING</h1><p>このブラウザでは 3D画面を ひらけませんでした。新しい Chrome か Safari で ためしてください。</p>'</script>
-<script src="scene.js"></script><script src="game.js"></script>
+<script src="scene.js?v=2"></script><script src="game.js?v=2"></script>
 </body></html>
