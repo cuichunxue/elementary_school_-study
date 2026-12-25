@@ -133,7 +133,7 @@ function init(c){cv=c;gl=c.getContext('webgl2',{antialias:false,alpha:false,powe
  for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
  shFB=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,shFB);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shTex,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  size();addEventListener('resize',size);return true}
-function size(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2)*quality;const w=Math.max(1,W*dpr|0),h=Math.max(1,H*dpr|0);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;targets()}else if(!post)targets()}
+function size(){if(!cv)return;W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2)*quality;const w=Math.max(1,W*dpr|0),h=Math.max(1,H*dpr|0);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;targets()}else if(!post)targets()}
 // ---- 形
 const v3=(...a)=>a;
 function grid(nu,nv,f){const p=[],n=[],i=[];for(let v=0;v<=nv;v++)for(let u=0;u<=nu;u++){const[a,b]=f(u/nu,v/nv);p.push(...a);n.push(...b)}for(let v=0;v<nv;v++)for(let u=0;u<nu;u++){const a=v*(nu+1)+u,b=a+nu+1;i.push(a,a+1,b,b,a+1,b+1)}return{p,n,i}}
@@ -198,7 +198,7 @@ function draw(t,dt){if(!root)return;shake=Math.max(0,shake-dt*1.6);pl.k=Math.max
  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
  gl.bindFramebuffer(gl.FRAMEBUFFER,shFB);gl.viewport(0,0,SH,SH);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(P.sh.p);gl.uniformMatrix4fv(P.sh.u.uLVP,false,lvp);
  for(const[n]of list)if(n.sh&&!n.g){gl.uniformMatrix4fv(P.sh.u.uM,false,n.m);gl.bindVertexArray(n.mesh.vao);gl.drawElements(gl.TRIANGLES,n.mesh.n,gl.UNSIGNED_INT,0)}
- const cut=Math.max(0,Math.floor((kb-24)*cv.height/H));gl.bindFramebuffer(gl.FRAMEBUFFER,post.ms);gl.viewport(0,0,cv.width,cv.height);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,cut,cv.width,cv.height-cut);gl.clear(gl.DEPTH_BUFFER_BIT);
+ const cut=Math.max(0,Math.floor((E.full?0:kb-24)*cv.height/H));gl.bindFramebuffer(gl.FRAMEBUFFER,post.ms);gl.viewport(0,0,cv.width,cv.height);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,cut,cv.width,cv.height-cut);gl.clear(gl.DEPTH_BUFFER_BIT);
  let u=P.sky.u;gl.useProgram(P.sky.p);gl.disable(gl.DEPTH_TEST);gl.uniformMatrix4fv(u.uI,false,IV);gl.uniform3fv(u.uTop,env.top);gl.uniform3fv(u.uHor,env.hor);gl.uniform3fv(u.uSun,env.sun);gl.uniform1f(u.uStar,env.star);gl.uniform1f(u.uCloud,env.cloud);gl.uniform1f(u.uT,t);gl.bindVertexArray(quadVAO);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.enable(gl.DEPTH_TEST);
  u=P.main.u;gl.useProgram(P.main.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shTex);gl.uniform1i(u.uSh,0);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniformMatrix4fv(u.uLVP,false,lvp);
  gl.uniform3fv(u.uCam,e);gl.uniform3fv(u.uL,L);gl.uniform3fv(u.uSun,env.sun);gl.uniform3fv(u.uAmb,env.amb);gl.uniform3fv(u.uFog,env.fog);gl.uniform3fv(u.uGa,env.ga);gl.uniform3fv(u.uGb,env.gb);gl.uniform3fv(u.uTop,env.top);gl.uniform4fv(u.uPath,env.path||[0,0,0,0]);gl.uniform2fv(u.uFd,env.fd);gl.uniform2fv(u.uBend,env.bend);gl.uniform1f(u.uT,t);gl.uniform3fv(u.uPlP,pl.p);gl.uniform3fv(u.uPlC,pl.c.map(x=>x*pl.k));
