@@ -1,4 +1,4 @@
-// Mini Game Arcade の「小学生の学習」カテゴリにある10本だけを登録する。
+// Mini Game Arcade の「小学生の学習」の10本と、追加した8本。
 // 本体は arcade/games/<id>/（元のファイルのまま）。from〜to は対象学年。
 export const ARCADE = [
   ['math-adventure-king', 'MATH ADVENTURE KING 3D', '九九で ドラゴンに 勝て', '算数', 3, 3],
@@ -11,5 +11,13 @@ export const ARCADE = [
   ['romaji-rocket', 'ローマじロケット', 'うつほど つよくなる タイピング', 'タイピング', 1, 6],
   ['genius-world-king', 'GENIUS WORLD KING 3D', 'むじんとうで かんがえる 力を きたえる', '総合', 1, 6],
   ['genius-detective-king', 'GENIUS DETECTIVE KING 3D', 'しょうこを あつめて じけんを かいけつ', '総合', 1, 6],
+  ['english-typing-king', 'ENGLISH TYPING KING', '英単語を うって 魔法で たたかおう', '英語', 1, 6],
+  ['mental-math-king', '暗算バトルKING 3D', '暗算で モンスターと バトル', '算数', 1, 6],
+  ['jiyu-kenkyu-king', '自由研究 KING', 'じっけんして レポートを まとめよう', '理科', 1, 6],
+  ['world-mission-king', 'WORLD MISSION KING 3D', '世界の もんだいを 体験して かんがえる', '社会', 1, 6],
+  ['investment-king', 'INVESTMENT KING 3D', 'かくうの 会社に 投資して お金を 学ぶ', '社会', 3, 6],
+  ['health-quest-king', 'HEALTH QUEST KING', '食べて 動いて ねて、体と 街を そだてる', '保健', 1, 6],
+  ['logic-master', 'ロジックマスター3D', 'もんだいを 見つけて かいけつしよう', '総合', 1, 6],
+  ['imagination-king', 'IMAGINATION KING', '道具を 合体させる はつめいパズル', '総合', 1, 6],
 ].map(([id, title, lead, subject, from, to]) => ({ id, title, lead, subject, from, to }));
 export const arcadeFor = grade => ARCADE.filter(g => g.from <= grade && grade <= g.to);
