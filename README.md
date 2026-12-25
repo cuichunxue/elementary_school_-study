@@ -25,7 +25,7 @@ GitHub Pages は Settings → Pages → Deploy from a branch でこのブラン�
 
 ## ライセンス
 
-Copyright (c) 2026 cuichunxue. All rights reserved. オープンソースではありません。複製・改変・再配布・営利利用には事前の許可が必要です。条件は [LICENSE](LICENSE) を見てください。
+Copyright (c) 2026 Sai. All rights reserved. オープンソースではありません。複製・改変・再配布・営利利用には事前の許可が必要です。条件は [LICENSE](LICENSE) を見てください。
 
 次の素材には、それぞれのライセンスが適用されます（[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。
 
