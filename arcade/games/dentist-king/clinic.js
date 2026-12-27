@@ -5,7 +5,7 @@ const C={
  start(si,lv,prob){
   if(!G.mesh.head){G.mesh.head=G.ball(d=>sup(d,HE),56,40);this.lipInit()}
   this.end();const S0=STAGES[si],P=this.P=PATIENTS[S0.p];this.prob=prob||P.prob;this.stage=si;this.L=LV[lv];this.lv=lv;
-  Object.assign(this,{phase:'intro',t:0,pt:0,open:.15,openT:.9,hy:null,curve:.05,curveT:.05,lid:0,happy:0,look:[0,0],shake:0,teeth:[],tartar:[],cavs:[],germs:[],stuck:null,parts:[],chunks:[],time:this.L.time,score:0,combo:0,comboT:0,best:0,gaman:100,fev:0,fever:0,tool:'brush',ptr:null,focus:null,ev:null,evT:this.L.ev*.8,view:'face',cam:null,dim:0,dimT:0,found:0,targets:[],hintT:0,stats:{plaque:0,tartar:0,germ:0,cav:0},perfect:0,dodge:0,miss:0,el:0,fin:false,swp:0,exEnd:0,extraDraw:null,rest:0,stun:0,align:0,hint:null,wave:-1,hyT:null,done:false,shot0:null,shot1:null});
+  Object.assign(this,{phase:'intro',t:0,pt:0,open:.15,openT:.9,hy:null,curve:.05,curveT:.05,lid:0,happy:0,look:[0,0],shake:0,teeth:[],tartar:[],cavs:[],germs:[],stuck:null,parts:[],chunks:[],time:this.L.time,score:0,combo:0,comboT:0,best:0,gaman:100,fev:0,fever:0,tool:'brush',ptr:null,focus:null,ev:null,evT:this.L.ev*.8,view:'face',cam:null,dim:0,dimT:0,found:0,targets:[],hintT:0,stats:{plaque:0,tartar:0,germ:0,cav:0},perfect:0,dodge:0,miss:0,el:0,sm:0,fin:false,swp:0,exEnd:0,extraDraw:null,rest:0,stun:0,align:0,hint:null,wave:-1,hyT:null,done:false,shot0:null,shot1:null});
   this.build();S.tune=P.song},
  end(){G.free(this.gU);G.free(this.gL);this.gU=this.gL=null},
  // 顔の表面のz
@@ -90,15 +90,15 @@ const C={
  tick(dt){
   this.t+=dt;this.pt+=dt;const P=this.P;
   // 表情
-  this.open+=(this.openT-this.open)*Math.min(1,dt*6);this.curve+=(this.curveT-this.curve)*Math.min(1,dt*4);this.dim+=(this.dimT-this.dim)*Math.min(1,dt*5);this.shake=Math.max(0,this.shake-dt*1.6);
-  const bl=(this.t%3.7)<.14?1:0,squint=this.ev?1:0;this.lid+=((bl||squint*.6)-this.lid)*Math.min(1,dt*22);this.happy+=((this.phase=='smile'?.37:this.fever>0?.3:0)-this.happy)*Math.min(1,dt*8);
+  this.open+=(this.openT-this.open)*Math.min(1,dt*6);this.curve+=(this.curveT-this.curve)*Math.min(1,dt*4);this.dim+=(this.dimT-this.dim)*Math.min(1,dt*5);if(!this.dimT&&this.dim<.01)this.dim=0;this.sm+=((this.phase=='smile'?1:0)-this.sm)*Math.min(1,dt*7);this.shake=Math.max(0,this.shake-dt*1.6);
+  const bl=this.phase=='smile'||(this.t%3.7)<.14?1:0,squint=this.ev?1:0;this.lid+=((bl||squint*.6)-this.lid)*Math.min(1,dt*22);this.happy+=((this.fever>0&&this.phase!='smile'?.3:0)-this.happy)*Math.min(1,dt*8);
   const lk=this.ptr?[clamp((this.ptr.x/G.w-.5)*1.2,-.5,.5),clamp((.35-this.ptr.y/G.h),-.6,.3)]:[Math.sin(this.t*.7)*.25,Math.sin(this.t*.43)*.12];this.look=[lerp(this.look[0],lk[0],.1),lerp(this.look[1],lk[1],.1)];
-  const q=this.shake,br=Math.sin(this.t*1.7)*.03;this.group=M.trs(Math.sin(this.t*41)*q*.16,br+Math.sin(this.t*53)*q*.12,0,Math.sin(this.t*1.1)*.006,Math.sin(this.t*.8)*.012+Math.sin(this.t*37)*q*.02,Math.sin(this.t*.9)*.008+Math.sin(this.t*31)*q*.03);
+  const q=this.shake,br=Math.sin(this.t*1.7)*.03;const J=this.sm;this.group=M.trs(Math.sin(this.t*41)*q*.16,J*.28*Math.abs(Math.sin(this.t*4.2))+br+Math.sin(this.t*53)*q*.12,0,Math.sin(this.t*1.1)*.006,Math.sin(this.t*.8)*.012+Math.sin(this.t*37)*q*.02,J*.045*Math.sin(this.t*4.2)+Math.sin(this.t*.9)*.008+Math.sin(this.t*31)*q*.03);
   this.pose();
   if(this.phase=='intro'&&this.pt>.1&&!this.shot0&&!UI.dlg)0;
   if(this.phase=='exam')this.exam(dt);if(this.phase=='work')this.work(dt);
   if(this.phase=='after'){const k=this.pt*9|0;if(this.wave!==k&&k<this.teeth.length){this.wave=k;const L=this.teeth.slice().sort((a,b)=>a.pos[0]-b.pos[0]);const t=L[k];if(t){t.flash=.01;t.shine=1;S.ding(k%10);this.burst(M.pt(t.m,[0,.3,1]),5,[1,.95,.6],1,.5,2)}}
-   if(this.pt>2.7&&!this.shot1){this.shot1=this.shot();this.phase='smile';this.pt=0;this.view='face';this.openT=.05;this.curveT=.085;S.win();UI.thanks(P.thanks);for(let i=0;i<5;i++)this.burst([rnd(-4,4),rnd(3,8),2.5],16,pick([[1,.8,.2],[.3,.9,1],[1,.4,.6]]),1,.6,6)}}
+   if(this.pt>2.7&&!this.shot1){this.shot1=this.shot();this.phase='smile';this.pt=0;this.view='face';this.openT=.42;this.curveT=.125;S.win();UI.thanks(P.thanks);for(let i=0;i<5;i++)this.burst([rnd(-4,4),rnd(3,8),2.5],16,pick([[1,.8,.2],[.3,.9,1],[1,.4,.6]]),1,.6,6)}}
   if(this.phase=='smile'&&this.pt>3&&!this.done){this.done=true;UI.clinicEnd(this)}
   // 歯の汚れ更新
   for(const t of this.teeth){let dirty=t.dirty;if(t.foam){let any=false;const m=t.mask;for(let i=3;i<m.length;i+=4)if(m[i]){m[i]=Math.max(0,m[i]-160*dt);any=true}t.foam=any;dirty=true}if(t.fade){let any=false;const m=t.mask;for(let i=0;i<m.length;i+=4)if(m[i]){m[i]=Math.max(0,m[i]-600*dt);any=true}t.fade=any;dirty=true}
@@ -168,7 +168,7 @@ const C={
      const fc=ty=='fire'?[1,.45,.1]:ty=='warp'?[.5,1,.9]:[.8,.95,1];for(let i=0;i<60;i++)this.parts.push({p:[rnd(-1.6,1.6),rnd(-1.4,1.4),-1.5],v:[rnd(-4,4),rnd(-3,3),rnd(9,19)],l:rnd(.4,.9),s:rnd(.4,1.1),c:fc,k:ty=='fire'?0:3,g:0,add:ty=='fire'?1:0})}}
   else{if(ty=='snap'){this.openT=0;this.hyT=.5}else this.openT=1;if(e.t>.7){if(this.lv==2&&!e.n&&Math.random()<.5){this.ev={t:L.warn*.35,s:0,n:1};this.hyT=null;S.warn();UI.warn('もう いっかい くるよ！');return}this.ev=null;this.openT=1;this.hyT=null;this.evT=L.ev*rnd(.8,1.25)}}},
  /* ---------- カメラと描画 ---------- */
- camFor(v){const T=UI.top,B=UI.bot,Rh=Math.max(200,G.h-T-B),fov=.6;let hw=3.68,hh=3.15,c=[0,.05,0];if(v=='face'){hw=6.4;hh=6.9;c=[0,2,-1]}if(v=='title'){hw=6.6;hh=7;c=[0,1.4,-1]}
+ camFor(v){const T=UI.top,B=UI.bot,Rh=Math.max(200,G.h-T-B),fov=.6;let hw=3.68,hh=3.15,c=[0,.05,0];if(v=='face'){hw=6.4;hh=6.9;c=[0,2,-1]}if(v=='face'&&this.phase=='smile'){hw=6.1;hh=6.7;c=[0,2.4,-1]}if(v=='title'){hw=6.6;hh=7;c=[0,1.4,-1]}
   const s=Math.max(2*hw/G.w,2*hh/Rh),sl=Rh*s/2-hh;if(v!='face'&&v!='title')c[1]+=clamp(sl*.55,0,1.7);let d=s*G.h/(2*Math.tan(fov/2));let at=c;if(this.focus&&v=='work'){const p=M.pt(this.focus.t.m,this.focus.lp);at=[p[0]*.93,p[1]*.93,p[2]*.5];d*=.42;if(this.fy){const pw=G.h/(2*d*Math.tan(fov/2));at[1]=p[1]-((T+G.h-B)/2-this.fy)/pw}}return{at,d,cy:(B-T)/G.h,fov}},
  setCam(snap){const c=this.camFor(this.view);if(!this.cam||snap)this.cam=c;const k=.09;this.cam.at=V.mix(this.cam.at,c.at,snap?1:k);this.cam.d=lerp(this.cam.d,c.d,snap?1:k);this.cam.cy=c.cy;const a=this.cam,sw=this.phase=='work'||this.phase=='exam'?.25:1,ex=Math.sin(this.t*.35)*sw,q=this.shake*.12;G.cam([a.at[0]+ex+rnd(-q,q),a.at[1]+.8+rnd(-q,q),a.at[2]+a.d],a.at,c.fov,a.cy)},
  shot(){const o=[this.cam,this.view,this.dim,this.ptr,this.open,this.curve,this.focus,this.shake,this.group,this.parts,this.lid];this.view='work';this.dim=0;this.ptr=null;this.open=1;this.curve=.0;this.focus=null;this.shake=0;this.group=M.trs(0,0,0);this.parts=[];this.lid=0;this.cam=null;const T=this.t;this.t=0;this.pose();this.setCam(true);this.draw(true);
@@ -181,18 +181,19 @@ const C={
   G.d('head',M.mul(g,M.trs(...h.c,0,0,0,...h.r)),hx(P.skin),3,[P.pat,h.r[0],h.r[1],h.c[1]],[...hx(P.second),0]);
   this.lipUpd(rx,ry,oy,cv);G.d(this.lip,g,hx(P.lip),0,[.75,0,.05,0]);
   G.d('o',M.mul(g,M.trs(0,0,-2.3,0,0,0,3.9,3.9,3.7)),hx('#c93a48'),7,[0,.8,0,0],Z4,false);
-  const jo=(1-this.open)*1.2,cj=s=>M.mul(g,M.trs(0,-s*jo+cv*1.5*0,0));G.d(this.gU,cj(1),hx(P.gum),2,[0,1,0,0]);G.d(this.gL,cj(-1),hx(P.gum),2,[0,1,0,0]);
+  const jo=(1-this.open)*1.2,cj=s=>M.mul(g,M.trs(0,-s*jo+cv*1.5*0,0));G.d(this.gU,cj(1),hx(P.gum),2,[0,1,0,0]);if(this.sm<.5)G.d(this.gL,cj(-1),hx(P.gum),2,[0,1,0,0]);
   const tw=Math.sin(t*2.1)*.1+(this.ev?Math.sin(t*22)*.1:0);G.d('tongue',M.mul(g,M.trs(tw,-1.35+jo+.05*Math.sin(t*1.6),-1.75,.42,tw,0,1.95,.95,2)),hx(P.gum=='#7fd0e0'?'#4aa5d8':'#ea5f74'),2,[0,.6,0,0]);G.d('o',M.mul(g,M.trs(0,1.55-jo*.4,-4.6,.1,0,Math.sin(t*3)*.08,.32,.62,.32)),hx('#d9505f'),2,[0,.8,0,0],Z4,false);
-  for(const o of this.teeth)if(o.grow>.06){const xr=this.phase=='exam'&&!plainShot?1:0,hl=o.sel*.6+((this.hint&&this.tool=='wire'&&o.ca&&!o.br)?.12+.12*Math.sin(t*8):0);G.d(o.g,o.m,P.tint,1,[xr,o.flash,0,o.gi],[o.i%8,o.i>>3,o.shine,hl]);if(o.br)G.d('box',M.mul(o.m,M.trs(0,.15,.95,0,0,0,.26/o.sc[0]*.6,.26/o.sc[1]*.6,.12/o.sc[2])),hx('#c9d4de'),0,[1,0,.4,0])}
+  for(const o of this.teeth)if(o.grow>.06&&(o.s>0||this.sm<.5)){const xr=this.phase=='exam'&&!plainShot?1:0,hl=o.sel*.6+((this.hint&&this.tool=='wire'&&o.ca&&!o.br)?.12+.12*Math.sin(t*8):0);G.d(o.g,o.m,P.tint,1,[xr,o.flash,0,o.gi],[o.i%8,o.i>>3,o.shine,hl]);if(o.br)G.d('box',M.mul(o.m,M.trs(0,.15,.95,0,0,0,.26/o.sc[0]*.6,.26/o.sc[1]*.6,.12/o.sc[2])),hx('#c9d4de'),0,[1,0,.4,0])}
   if(this.align||this.teeth.some(o=>o.br)){for(const s of[1,-1]){const L=this.teeth.filter(o=>o.br&&o.s==s).sort((a,b)=>a.pos[0]-b.pos[0]).map(o=>M.pt(o.m,[0,.15,1.12]));for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i];G.d('cyl',M.aim(V.mix(a,b,.5),V.sub(b,a),[.035,V.len(V.sub(b,a))/2,.035]),hx('#e8eef4'),0,[1,this.align?.5:0,.4,0])}}}
   for(const c of this.tartar){const q=M.pt(c.t.m,c.lp),j=c.w>0?rnd(-.03,.03):0;c.w=Math.max(0,c.w-.1);G.d('rock',M.trs(q[0]+j,q[1]+j,q[2]+.06,...c.r,c.s,c.s*.85,c.s*.8),hx('#b98d3e'),0,[.3,this.hint&&this.tool=='scale'?.25+.25*Math.sin(t*8):0,0,0])}
   // 目
-  const e2=this.ev?.35:0;for(const[x,y,r,zz]of P.eyes){const z=zz??this.hz(x,y)-r*.28;G.d('o',M.mul(g,M.trs(x,y,z,-.05,x*.05,0,r,r*1.08,r)),hx(P.skin),4,[this.look[0],this.look[1],clamp(this.lid+(P.slit?.14:.13)),clamp(this.happy+e2)],[...hx(P.iris),P.slit],false)}
+  const e2=this.ev?.35:0;for(const[x,y,r,zz]of P.eyes){const z=zz??this.hz(x,y)-r*(P.pat==0&&this.phase=='smile'?.28+.5*this.sm:.28);G.d('o',M.mul(g,M.trs(x,y,z,-.05,x*.05,0,r,r*1.08,r)),hx(P.skin),4,[this.look[0],this.look[1],clamp(this.lid+(P.slit?.14:.13)),clamp(this.happy+e2)],[...hx(P.iris),P.slit],false)}
+  if(this.sm>.5)this.joy(add,hx);
   if(P.pat==0){const z=this.hz(0,3.8),k=V.mul(hx(P.skin),.97),n=(x,y,q,...s)=>G.d('o',M.mul(g,M.trs(x,y,z+q,0,0,0,...s)),k,0,[.3,0,.06,0]);n(0,4.05,.3,.6,.52,.55);for(const s of[-1,1]){n(s*.52,3.85,.12,.36,.34,.4);G.d('o',M.mul(g,M.trs(s*.3,3.62,z+.52,.5,0,s*.35,.17,.1,.13)),hx('#7a3326'),0,[.05,0,0,0])}}
   P.extra(add,t);
   // いす・ライト・エプロン
   if(P.song=='clinic'){G.d('box',M.trs(0,2.6,-9.2,0,0,0,7.2,8,1.4),hx('#2f7fe0'),0,[.6,0,.05,0],Z4,false);for(const s of[-1,1])G.d('box',M.trs(s*6.3,.2,-7.6,0,-s*.4,0,1.1,4.6,1.2),hx('#2468c4'),0,[.6,0,.05,0],Z4,false);const L=M.trs(4.9,9.4,1.2,.85,-.35,0),Dl=(m,tr,c,p)=>G.d(m,M.mul(L,tr),hx(c),0,p,Z4,false);Dl('cyl',M.trs(0,0,0,1.57,0,0,1.75,.28,1.75),'#e8eff6',[1,0,.2,0]);Dl('cyl',M.trs(1.8,1.4,-.4,1.57,0,-.8,.25,1.4,.25),'#c4d2e0',[1,0,.2,0]);for(let i=0;i<3;i++){const a=i*2.094+.5;Dl('cyl',M.trs(Math.cos(a)*.82,Math.sin(a)*.82,.24,1.57,0,0,.58,.12,.58),'#fff6cf',[1,1.5,0,0])}}
-  G.d('box',M.trs(0,-9.6,-3.4,.1,0,0,6.8,4.2,2.6),hx('#62c8e6'),0,[.2,0,0,0],Z4,false);G.d('tor',M.trs(0,-5.2,-3.6,1.35,0,0,3.6,2.8,2),hx('#dfe8ee'),0,[1,0,.2,0],Z4,false);
+  G.d('box',M.trs(0,-9.6+this.sm*1.1,-3.4,.1,0,0,6.8,4.2,2.6),hx('#62c8e6'),0,[.2,0,0,0],Z4,false);G.d('tor',M.trs(0,-5.2+this.sm*1.1,-3.6,1.35,0,0,3.6,2.8,2),hx('#dfe8ee'),0,[1,0,.2,0],Z4,false);
   if(this.stuck&&this.stuck.k!='baby'){const s=this.stuck;this.item(s.k,M.mul(g,M.trs(...V.add(s.p,s.off),0,0,s.off[0]*.25+(s.grab?Math.sin(t*40)*.04:0))))}
   for(const o of this.germs)this.germ(o.p,o.s*(1+.06*Math.sin(o.a*9)),o.col,o.a,o.wet>0,o.to?o.h:0);
   for(const c of this.chunks){const m=M.trs(...c.p,...c.r,c.s);if(c.m=='germ')this.germ(c.p,c.s,c.c,t*3,true,0,c.r[2]);else if(c.m=='rock')G.d('rock',m,hx(c.c),0,[.3,0,0,0]);else this.item(c.m,m)}
@@ -205,6 +206,13 @@ const C={
     if(this.fin&&!this.focus)for(const w of this.left())G.s([w[0],w[1],w[2]+.6],.8+.15*Math.sin(t*8),[1,.85,.2],.6,0,1);const f=this.focus;if(f&&f.st=='hole'){const w=M.pt(f.t.m,f.lp);w[2]+=.45;G.s(w,.62,[1,1,1],.95,5,0);G.s([w[0],w[1],w[2]+.02],.62*Math.max(.08,f.lv),Math.abs(f.lv-1)<.1?[.3,1,.5]:f.lv>1.1?[1,.3,.3]:[.3,.8,1],.95,5,0)}}}
   const a=hx(P.bg[0]).map(v=>v**.4545),b=hx(P.bg[1]).map(v=>v**.4545);G.render({L:V.norm([.35,.75,.9]),lc:[0,1.5,-1],lr:7.5,bg:[a,b],dim:this.dim,spot,hole:[rx,ry,cv,oy]})},
  germ(p,s,c,a,wet,hop,rz=0){const hx=c=>this.hx(c),sq=wet?1.15:1,m=M.trs(...p,0,Math.sin(a*2)*.3,rz+Math.sin(a*5)*.12,s*sq,s/sq,s*sq),d=(ms,tr,col,mat=0,P=Z4,Q=Z4)=>G.d(ms,M.mul(m,tr),hx(col),mat,P,Q);d('o',M.trs(0,0,0),c,0,[.8,.12,.1,0]);for(const x of[-1,1]){d('o',M.trs(x*.4,.25,.72,0,0,0,.36,.4,.36),c,4,[.1*x*-1,-.05,wet?.1:.28,wet?.35:.02],[.1,.02,.02,0]);d('cone',M.aim([x*.5,.85,0],[x*.5,1,0],[.2,.42,.2]),'#ffe45c',0,[.8,.1,0,0]);d('o',M.trs(x*.55,-.85-.1*Math.sin(a*12+x),.15,0,0,0,.28,.22,.36),c,0,[.5,0,0,0]);d('o',M.trs(x*1.05,.0+.3*Math.sin(a*10+x)+(wet?.5:0),.1,0,0,0,.24),c,0,[.5,0,0,0])}d('o',M.trs(0,-.28,.86,0,0,0,.3,wet?.24:.1,.14),'#3a0818',0,[.3,0,0,0])},
+ // なおったあとの えがお：にっこり目（∩）・ほっぺ・ばんざいの手
+ joy(add,hx){const P=this.P,t=this.t,k='#3a1c18',G5=[.3,0,0,0];
+  for(const[x,y,r,zz]of P.eyes){const hu=P.pat==0,z=(zz??this.hz(x,y)-r*(hu?.28+.5*this.sm:.28)),L=[];for(let i=0;i<=8;i++){const u=i/4-1,a=u*.72*r,b=(.42-.62*u*u)*r;L.push([x+a,y+b,z+Math.sqrt(Math.max(.05,r*r*1.06-a*a-b*b))])}
+   for(let i=0;i<9;i++){const w=.15*r;add('o',M.trs(...L[i],0,0,0,w,w,w*.7),k,0,G5);if(i<8)add('cyl',M.aim(V.mix(L[i],L[i+1],.5),V.sub(L[i+1],L[i]),[w,V.len(V.sub(L[i+1],L[i]))/2,w*.7]),k,0,G5)}}
+  if(P.pat==0)for(const s of[-1,1]){const x=s*3.75,y=2.75;add('o',M.trs(x,y,this.hz(x,y)-.02,0,s*.5,0,.85,.55,.14),V.mix(hx(P.skin),hx('#ff6f7d'),.55),0,[.1,0,0,0])}
+  if(P.song=='clinic')for(const s of[-1,1]){const h=.35*Math.sin(t*8.4+s),c=hx(P.skin),m=M.trs(s*5.55,-2.7+h,-2.6,0,0,-s*(.25+.12*Math.sin(t*8.4))),d=(ms,tr,c)=>G.d(ms,M.mul(m,tr),c,0,[.2,0,0,0],Z4,false);
+   d('cyl',M.trs(0,-2.1,0,0,0,0,.95,1.5,.95),hx(P.bg[1]));d('tor',M.trs(0,-.72,0,1.57,0,0,.82,.82,.9),hx('#ffffff'));d('o',M.trs(0,0,0,0,0,0,.95,.95,.6),c);for(let i=0;i<4;i++)d('o',M.trs((i-1.5)*.46,.95-Math.abs(i-1.5)*.12,0,0,0,-(i-1.5)*.16,.25,.62,.27),c);d('o',M.trs(-s*.95,.15,.05,0,0,s*.95,.25,.55,.27),c)}},
  // 青い手ぶくろの手
  glove(p,u){const c=this.hx('#4aa6ea'),P=[.35,0,.03,0],r=V.norm(V.cross(u,[0,0,1])),n=V.cross(r,u),K=.78,at=(a,b,q)=>V.add(p,V.mul(V.add(V.mul(u,a),V.add(V.mul(r,b),V.mul(n,q))),K)),d=(m,s)=>G.d('o',m,c,0,P,Z4,true);d(M.aim(at(.95,-.35,.1),u,[.5,.68,.37]));d(M.aim(at(2.1,-.45,.1),u,[.4,.8,.34]));for(let i=0;i<4;i++)d(M.aim(at(.25+i*.36,.12,.3),V.norm(V.add(r,V.mul(u,-.25))),[.15,.4,.15]));d(M.aim(at(.1,-.2,-.05),V.norm(V.add(V.mul(u,-1),V.mul(r,.35))),[.16,.5,.16]))},
  item(k,m){const hx=c=>this.hx(c),d=(ms,tr,c,p=[.4,0,0,0])=>G.d(ms,M.mul(m,tr),hx(c),0,p);

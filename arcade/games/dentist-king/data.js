@@ -41,7 +41,7 @@ const PATIENTS={
 function hair(a,c){a('o',M.trs(0,5.6,-5.1,.12,0,0,5.75,4.9,4.9),c,0,[.4,0,0,0])}
 function bangs(a,c,L){for(const[x,k,h]of L){const y=8.1-Math.abs(x)*.1,z=.25-Math.pow(Math.abs(x)/4.6,2.6)*2.4;a('cone',M.aim([x,y,z],[k,-1,.12],[.78,h*.8,.5]),c,0,[.16,0,.04,0])}}
 function ears(a,c){for(const s of[-1,1]){a('o',M.trs(s*5.25,3.6,-3.9,0,s*.4,0,.75,1.15,.5),c,0,[.15,0,0,0]);}}
-function brow(a,c,y=6.85){for(const s of[-1,1])a('box',M.trs(s*1.95,y,.3,.1,s*.12,-s*.13,1.05,.2,.22),c,0,[.2,0,0,0])}
+function brow(a,c,y=6.85){for(const s of[-1,1])a('box',M.trs(s*1.95,y-.12*(C.sm||0),.3,.1,s*.12,-s*.13,1.05,.2,.22),c,0,[.2,0,0,0])}
 
 const WORLDS=[
  {n:'はいしゃさん たいけん',s:'ともだちの{口|くち}を ピカピカに',c:'#19aebf'},
