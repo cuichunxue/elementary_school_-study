@@ -1,4 +1,4 @@
-// Mini Game Arcade の「小学生の学習」の10本と、追加した13本。
+// Mini Game Arcade の「小学生の学習」の10本と、追加した14本。
 // 本体は arcade/games/<id>/（cake-shop-king と english-typing-king 以外は元のファイルのまま）。from〜to は対象学年。
 export const ARCADE = [
   ['math-adventure-king', 'MATH ADVENTURE KING 3D', '九九で ドラゴンに 勝て', '算数', 3, 3],
@@ -22,6 +22,7 @@ export const ARCADE = [
   ['supermarket-king', 'SUPERMARKET KING', '八百屋から 世界の スーパーを めざす', '社会', 1, 6],
   ['farm-king', 'FARM KING', '畑を たがやし 売って、農業王国へ', '社会', 1, 6],
   ['health-quest-king', 'HEALTH QUEST KING', '食べて 動いて ねて、体と 街を そだてる', '保健', 1, 6],
+  ['dentist-king', 'DENTIST KING 3D', '歯医者さんに なって、むし歯きんを やっつけよう', '保健', 1, 6],
   ['logic-master', 'ロジックマスター3D', 'もんだいを 見つけて かいけつしよう', '総合', 1, 6],
   ['imagination-king', 'IMAGINATION KING', '道具を 合体させる はつめいパズル', '総合', 1, 6],
 ].map(([id, title, lead, subject, from, to]) => ({ id, title, lead, subject, from, to }));

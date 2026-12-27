@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>DENTIST KING 3D</title>
+<meta name="claude:search" content="A 3D dentist game for elementary school children, in Japanese. Players trace with a finger to brush plaque, pop off tartar, wash away germs and fill cavities for children, a crocodile, a lion, a T. rex, a dragon and an alien, fly a tiny ship through the inside of a tooth, or play as the germ dodging a giant toothbrush, and collect thank-you gifts. Bright, cartoon-like dentist simulator with short dental health tips and quizzes.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Mochiy+Pop+One&display=swap">
+<style>
+:root{color-scheme:light;--aq:#13a6b8;--ink:#16343f;--pk:#ff4f7e;--ye:#ffd23e}
+*{box-sizing:border-box;min-width:0;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#2fa9c4;color:var(--ink);font:700 16px/1.6 'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Noto Sans CJK JP',sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+h1,h2,.big,.ttl{font-family:'Mochiy Pop One','M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif;font-weight:400;line-height:1.15;margin:0}
+rt{font-size:.5em;font-weight:700}button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:4px solid var(--ye);outline-offset:2px}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.scr{position:fixed;inset:0;display:none}.scr.on{display:flex}
+.btn{background:var(--pk);color:#fff;border-radius:999px;padding:12px 30px;font-size:21px;font-weight:800;box-shadow:0 6px 0 #b82753;min-height:54px}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b82753}
+.btn.sub{background:#fff;color:var(--ink);box-shadow:0 5px 0 #a9c9d1;font-size:17px;padding:9px 20px;min-height:48px}
+@media(prefers-reduced-motion:reduce){.scr *{animation-duration:.01s!important}}
+</style></head><body>
+<canvas id="cv" aria-label="ゲームがめん"></canvas>
+
+<style>
+#title{flex-direction:column;align-items:center;justify-content:space-between;padding:max(18px,3vh) 16px max(20px,3vh);pointer-events:none}#title>*{pointer-events:auto}
+#title h1{text-align:center;color:#fff;font-size:min(14.5vw,9.5vh,84px);line-height:.95;text-shadow:0 5px 0 #0d6f80,0 0 0 #000;-webkit-text-stroke:0}#title h1 span{display:block}
+#title p{margin:8px 0 0;text-align:center;color:#fff;background:#0d6f80;border-radius:99px;padding:3px 16px;font-size:15px}
+.foot{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:430px}
+.seg{display:flex;background:#fff;border-radius:18px;padding:5px;width:100%;gap:4px}.seg button{flex:1;background:none;border-radius:14px;padding:6px 2px 4px;min-height:48px;font-size:16px}.seg button[aria-pressed=true]{background:var(--ye)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+<section id="title" class="scr on"><div><h1><span>DENTIST</span><span>KING 3D</span></h1><p><ruby>口<rt>くち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>は だいぼうけん！</p></div>
+<div class="foot"><div class="seg" id="grade" role="group" aria-label="がくねん"></div><button class="btn" id="go" style="width:100%;font-size:26px">あそぶ</button><div class="row"><button class="btn sub" id="zt">ずかん</button><button class="btn sub" id="snd">おと オン</button><button class="btn sub" id="par">おうちの{方|かた}へ</button></div></div></section>
+
+<style>
+#sel{flex-direction:column;background:#e6f7f8;overflow-y:auto;touch-action:pan-y;display:none}#sel.on{display:block}
+.top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:var(--aq);color:#fff;padding:10px 14px}.top h2{flex:1;font-size:21px}.top .st{font-size:18px;display:flex;align-items:center;gap:5px}
+.wd{padding:16px 0 14px;color:#fff}.wd h2{font-size:23px;padding:0 16px}.wd>p{margin:2px 16px 10px;font-size:15px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;scroll-padding:16px;touch-action:pan-x pan-y;scrollbar-width:none}
+.card{flex:0 0 164px;scroll-snap-align:start;background:#fff;color:var(--ink);border-radius:22px;padding:0 0 10px;text-align:center;overflow:hidden;box-shadow:0 5px 0 #0003;display:block}.card img,.card i{display:block;width:100%;height:140px;object-fit:cover;background:#cfe6ea}.card b{display:block;font-size:18px;margin-top:6px;line-height:1.3}.card small{display:block;font-size:13px;line-height:1.55;padding:0 6px;min-height:40px}.card.lock{opacity:.55}.card.lock img{filter:grayscale(1) brightness(.7)}
+.stars{display:flex;justify-content:center;gap:3px;height:26px}.stars svg{width:26px;height:26px}
+</style>
+<style>.rkb{display:flex;align-items:center;gap:12px;background:var(--aq);color:#fff;padding:2px 16px 12px;font-size:14px}.rkb span{flex:1;line-height:1.3}.rkb b{display:block;font:400 20px 'Mochiy Pop One','M PLUS Rounded 1c',sans-serif;color:var(--ye)}
+#zu{background:#fff3d6;overflow-y:auto;touch-action:pan-y;display:none}#zu.on{display:block}#zu .top{background:#e58a12}#zg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;padding:16px;max-width:900px;margin:0 auto}#zg button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:#fff;border-radius:20px;padding:0 4px 8px;overflow:hidden;box-shadow:0 4px 0 #d9b56f;font-size:13px;line-height:1.5}#zg img,#zg i{display:block;width:calc(100% + 8px);margin:0 -4px 4px;aspect-ratio:1;object-fit:cover;background:#f0e2bf}#zg i{display:grid;place-items:center;font:400 44px 'Mochiy Pop One',sans-serif;color:#cdb27a}#zg .au{background:var(--ye)}#zg b{display:block}
+.gf{display:flex;align-items:center;gap:12px;background:#fff3c4;border-radius:18px;margin-top:10px;padding:8px;text-align:left}.gf img{width:74px;height:74px;border-radius:14px;flex:none}.gf p{margin:0;font-size:14px;line-height:1.5}.gf b{display:block;font-size:18px}.gf small{display:block;font-size:13px}.gf.new img{animation:st .6s .9s cubic-bezier(.2,1.8,.4,1) backwards}.fx .ms{background:var(--ye)}
+.pill.star{background:var(--ye);display:flex;align-items:center;justify-content:center;gap:2px}.pill.star svg{width:22px;height:22px}</style>
+<section id="zu" class="scr"><div class="top"><button class="btn sub" id="zk" style="min-height:44px;padding:4px 16px">もどる</button><h2>おれい ずかん</h2><span class="st" id="zn"></span></div><div id="zg"></div></section>
+<section id="sel" class="scr"><div class="top"><button class="btn sub" id="back" style="min-height:44px;padding:4px 16px">もどる</button><h2>だれを なおす？</h2><span class="st" id="tot"></span></div><div class="rkb"><span>いまの ランク<b id="rk"></b></span><button class="btn sub" id="zb">おれい ずかん</button></div><div id="worlds"></div></section>
+
+<style>
+#hud{pointer-events:none;flex-direction:column;justify-content:space-between}#hud button{pointer-events:auto}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 12px 0;width:100%;max-width:760px;margin:0 auto}
+.pill{background:#fff;border-radius:16px;padding:3px 12px;font-size:20px;font-weight:800;line-height:1.5;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}.pill.hot{background:var(--pk);color:#fff}
+.mt{flex:1;height:26px;background:#0b3b46aa;border-radius:13px;position:relative;overflow:hidden;border:3px solid #fff}.mt i{position:absolute;inset:0;width:0;background:#4fe0a0;border-radius:9px}.mt span{position:absolute;inset:0;text-align:center;font-size:13px;line-height:20px;color:#fff;text-shadow:0 1px 2px #0009}
+.b2{padding-top:6px}.b2 .mt{height:22px;border-width:2px}.b2 .mt span{line-height:18px}
+#pz{width:46px;height:46px;border-radius:15px;background:#fff;display:grid;place-items:center;flex:none}#pz::before{content:"";width:16px;height:18px;border:solid var(--ink);border-width:0 5px}
+#tools{display:flex;gap:7px;justify-content:center;padding:0 8px max(12px,env(safe-area-inset-bottom));width:100%;max-width:640px;margin:0 auto}
+#tools button{flex:1 1 0;max-width:92px;background:#edf8ff;border:3px solid #2f8fe6;border-radius:16px;padding:0 0 4px;overflow:hidden;font-size:clamp(9.5px,2.75vw,13px);line-height:1.25;box-shadow:0 5px 0 #0d4c5a55;white-space:nowrap;position:relative}#tools img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:13px 13px 6px 6px;margin-bottom:2px}
+#tools button[aria-pressed=true]{background:var(--ye);border-color:#ffb400;transform:translateY(-10px) scale(1.06);box-shadow:0 9px 0 #a97c0055}#tools button.none{opacity:.45}#tools button.hint{animation:hop .5s infinite alternate}@keyframes hop{to{transform:translateY(-9px);background:#ffe98f}}
+#say{align-self:center;max-width:min(92vw,520px);background:#fff;border-radius:20px;padding:9px 18px 7px;text-align:center;font-size:17px;margin:0 12px 14px;opacity:0;transition:opacity .15s}#say.on{opacity:1}
+#warn{position:fixed;left:0;right:0;top:27%;background:#ffde2e;color:#7a1020;text-align:center;padding:10px;font-size:min(6vw,30px);display:none}#warn.on{display:block;animation:fl .22s infinite alternate}@keyframes fl{to{background:#ff8a3c}}
+#ban{position:fixed;left:0;right:0;top:36%;text-align:center;color:#fff;padding:14px 10px;display:none;background:var(--aq)}#ban.on{display:block;animation:bn .35s cubic-bezier(.2,1.6,.4,1)}@keyframes bn{from{transform:scale(1.5,0)}}#ban .big{font-size:min(9vw,46px)}#ban p{margin:4px 0 0;font-size:17px}#ban.gold{background:#f0960a}#ban.red{background:#b51b45}#ban.blue{background:#2b7fd0}
+#shout{position:fixed;left:0;right:0;top:42%;text-align:center;color:#fff;font-size:min(11vw,64px);text-shadow:0 4px 0 #a01838,0 0 14px #a01838;display:none}#shout.on{display:block;animation:sh .7s}@keyframes sh{0%{transform:scale(.2)}30%{transform:scale(1.25)}}
+#pops{position:fixed;inset:0;pointer-events:none;overflow:hidden}#pops b{position:absolute;font:400 17px 'Mochiy Pop One','M PLUS Rounded 1c',sans-serif;color:#fff;text-shadow:0 2px 0 #0d6f80,0 0 5px #0d6f80;white-space:nowrap;transform:translate(-50%,-50%);animation:pp .8s forwards}#pops .big{font-size:27px;color:#ffe75a;text-shadow:0 3px 0 #a0460a,0 0 6px #a0460a}#pops .bad{color:#ffb0b0}@keyframes pp{0%{margin-top:12px;opacity:0}18%{margin-top:-14px;opacity:1}100%{margin-top:-62px;opacity:0}}
+#cmb{position:fixed;right:12px;top:200px;color:#fff;font-size:19px;text-align:right;text-shadow:0 2px 0 #a0460a,0 0 6px #a0460a}#cmb b{font-size:36px;font-weight:400;display:block;line-height:1}
+@media(max-height:560px){#cmb{top:74px}.b2{padding-top:3px}.bar{padding-top:6px}#title{flex-direction:row;align-items:center}#title h1{font-size:min(8vw,64px)}#title .foot{width:44%;max-width:340px}#say{margin-bottom:6px}#tools button{padding:2px 1px}#tools img{aspect-ratio:auto;height:34px}#side{top:78px;flex-direction:column;align-items:flex-start;width:148px;right:auto;margin:0}#map{width:116px}}
+</style>
+<section id="hud" class="scr"><div><div class="bar"><button id="pz" aria-label="ポーズ"></button><div class="mt" id="pr"><i></i><span></span></div><div class="pill" id="tm">0</div></div><div class="bar b2"><div class="mt" id="gm"><i style="background:#ff7f9a"></i><span></span></div><div class="mt" id="fv"><i style="background:#ffc62e"></i><span></span></div></div></div>
+<div id="side"><button id="map" aria-label="はの ず を ひらく"></button><ul id="todo"></ul></div><div id="btm"><span id="tick"></span><div id="cmb" class="ttl"></div></div><div id="warn" class="ttl" role="alert"></div><div id="ban"><div class="big"></div><p></p></div><div id="shout" class="ttl"></div>
+<div style="display:flex;flex-direction:column"><div id="say" role="status"></div><div id="tools"></div></div></section><div id="pops"></div>
+
+<style>
+.dlg{align-items:flex-end;justify-content:center;padding:14px;background:#0b3b4633}.box{background:#fff;border-radius:28px;padding:20px 18px;width:100%;max-width:460px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;touch-action:pan-y;text-align:center}
+.box h2{font-size:27px}.box p{margin:8px 0}.box .btn{margin-top:8px}
+#res{align-items:center;background:#0d6f80d9}
+#cmp{position:relative;width:100%;aspect-ratio:64/58;max-height:44vh;border-radius:20px;overflow:hidden;touch-action:none;background:#eee;cursor:ew-resize}#cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}#cmp i{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff}#cmp i::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:var(--ye);border:5px solid #fff}#cmp span{position:absolute;top:8px;background:#fff;border-radius:99px;font-size:13px;padding:0 10px}
+#res .stars{height:62px;margin:8px 0 2px;gap:8px}#res .stars svg{width:60px;height:60px}#res .stars svg.y{animation:st .5s cubic-bezier(.2,1.8,.4,1) backwards}@keyframes st{from{transform:scale(0) rotate(-120deg)}}
+.sc{font-size:34px}.fx{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:14px}.fx span{background:#e6f7f8;border-radius:99px;padding:2px 12px}
+.tip{background:#fff3c4;border-radius:18px;padding:12px 14px 8px;text-align:left;font-size:16px;line-height:1.75}.qa{display:grid;gap:10px;margin-top:10px}.qa button{background:#e6f7f8;border-radius:16px;padding:12px 8px 8px;font-size:18px;min-height:54px}.qa .ok{background:#4fd694}.qa .ng{background:#ffc1cd}
+#parent .box,#parent p,#parent li{text-align:left;font-size:15px}#parent ul{padding-left:1.2em;margin:6px 0}#parent h3{margin:12px 0 0;font-size:17px}
+</style>
+<style>#side{display:none;position:fixed;top:92px;left:0;right:0;margin:0 auto;max-width:760px;padding:0 12px;gap:9px;align-items:flex-start;pointer-events:none}#side.on{display:flex}#map{pointer-events:auto;flex:none;width:112px;padding:4px 6px 2px;background:#eaf6ff;border:3px solid #2f8fe6;border-radius:18px;line-height:0}#map svg,.mp svg{width:100%;display:block}
+#todo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:5px;justify-content:start}#todo li{display:flex;align-items:center;gap:5px;background:#eaf6ff;border-radius:11px;padding:1px 9px 1px 6px;font-size:13px;line-height:1.75;white-space:nowrap}#todo rt{display:none}#todo i{width:15px;height:15px;border:2.5px solid #2f8fe6;border-radius:5px;background:#fff;flex:none}#todo b{color:#d0342c;margin-left:auto;padding-left:4px}#todo .ok i{background:#2fb866;border-color:#2fb866}#todo .ok b{color:#1c8a49}
+@media(max-width:380px){#map{width:96px}#todo li{font-size:12px;gap:3px;padding:1px 6px 1px 4px}#todo b{padding-left:1px}#side{gap:6px;padding:0 8px}}
+@media(max-height:560px){#side{top:78px;flex-direction:column;width:236px;right:auto;margin:0}#todo li{font-size:12px;gap:3px;padding:1px 6px 1px 4px}#cmb{top:92px!important}}
+.tabs{display:flex;gap:6px;background:#dcefff;border-radius:16px;padding:5px;margin-bottom:8px}.tabs button{flex:1;background:none;border-radius:12px;min-height:46px;font-size:17px;padding-top:6px}.tabs [aria-pressed=true]{background:var(--ye)}.mp{max-width:min(340px,34vh);margin:0 auto}.mp g{cursor:pointer}.lg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:14px;margin:6px 0 10px}.lg span{display:flex;align-items:center;gap:5px}.lg i{width:16px;height:16px;border-radius:5px;border:1.5px solid #7d95a8}.box .cn{margin:2px 0;font-size:13px}.age{display:block;color:#1769b8;font-size:15px}
+#pz,.pill{box-shadow:0 3px 0 #0b3b4633}.mt{background:#17457bcc}.dlg .box{border:4px solid #2f8fe6}.top{background:#2077d0}.rkb{background:#2077d0}
+/* 文字は歯の上に出さない：お知らせは上、とくてんは下のすみ */
+#say{position:fixed;top:190px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);margin:0!important;padding:6px 16px 4px!important;font-size:16px!important;line-height:1.55;z-index:2;pointer-events:none;box-shadow:0 3px 0 #0b3b4633}#say.low{top:auto;bottom:22px}
+#ban{top:186px!important;left:12px!important;right:12px!important;max-width:520px;margin:0 auto;border-radius:20px;padding:8px 10px 6px!important;z-index:3}#ban .big{font-size:25px!important}#ban p{font-size:14px!important;margin:1px 0 0!important}
+#warn{top:186px!important;left:12px!important;right:12px!important;max-width:520px;margin:0 auto;border-radius:20px;padding:9px!important;font-size:21px!important;z-index:4}#shout{top:190px!important;font-size:min(9vw,44px)!important;z-index:5}
+#btm{position:fixed;left:14px;right:14px;bottom:var(--tb,128px);max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;height:26px}#tick{font:400 18px 'Mochiy Pop One','M PLUS Rounded 1c',sans-serif;color:#fff;text-shadow:0 2px 0 #0d4f80,0 0 5px #0d4f80;white-space:nowrap;opacity:0}#tick.on{animation:tk .9s}@keyframes tk{0%{opacity:0;transform:translateY(8px)}15%,70%{opacity:1;transform:none}100%{opacity:0}}
+#btm #cmb{position:static;font-size:15px;display:flex;align-items:baseline;gap:4px}#btm #cmb b{font-size:25px}
+@media(max-height:560px){#say,#ban,#warn,#shout{left:auto!important;right:10px!important;top:92px!important;transform:none;max-width:190px;font-size:15px!important}#say{white-space:normal;width:auto}#ban .big{font-size:18px!important}#warn{font-size:16px!important}#btm{bottom:96px}}
+</style><style>.foot .btn.sub{padding:9px 14px;font-size:16px}.foot .row{gap:7px;flex-wrap:nowrap}@media(max-height:560px){#intro .box{max-width:720px;padding:12px 16px}#intro .box p{margin:3px 0 6px}#title .foot{width:48%;max-width:380px}}</style>
+<section id="intro" class="scr dlg"><div class="box"><h2 id="inN"></h2><p id="inT"></p><div class="fx" id="inX"></div><div class="row"><button class="btn sub" id="inB">もどる</button><button class="btn" id="inG">はじめる</button></div></div></section>
+<section id="res" class="scr dlg"><div class="box" id="resB"></div></section>
+<section id="zdl" class="scr dlg" style="align-items:center"><div class="box" id="zd"></div></section>
+<section id="chart" class="scr dlg" style="align-items:center;background:#0b3b46a0"><div class="box" id="chB"></div></section>
+<section id="pause" class="scr dlg" style="align-items:center"><div class="box"><h2>おやすみ{中|ちゅう}</h2><div style="display:grid;gap:8px;margin-top:10px"><button class="btn" id="p1">つづける</button><button class="btn sub" id="p2">さいしょから</button><button class="btn sub" id="p3">えらぶ がめんへ</button><button class="btn sub" id="p4">おと オン</button></div></div></section>
+<section id="parent" class="scr dlg" style="align-items:center;background:#0d6f80d9"><div class="box"><h2>おうちの方へ</h2><p>歯のしくみと予防を、遊びながら知るためのゲームです。実際の治療を再現したものではなく、診断や治療の代わりにはなりません。</p><ul><li>痛がる表現や出血はありません。</li><li>ぐらぐらの歯や歯の痛みは、歯科医院でご相談ください。</li><li>1回は1〜2分ほどです。続けて遊ぶときは休けいをはさんでください。</li><li>ドラゴンと宇宙人は空想のキャラクターです。</li><li>「むし歯きん」で遊ぶ面は、きんが何を好み、何を苦手とするかを知るためのもので、最後は必ず歯みがきが勝ちます。</li><li>1・2年生では時間切れがありません。</li><li>記録はこの端末のブラウザーにだけ保存されます。</li></ul><h3>クイズの記録</h3><p id="log"></p><div class="row"><button class="btn sub" id="wipe">きろくを消す</button><button class="btn" id="pc">とじる</button></div></div></section>
+<script src="teeth.js"></script><script src="gl.js"></script><script src="sound.js"></script><script src="data.js"></script><script src="clinic.js"></script><script src="micro.js"></script><script src="germ.js"></script><script src="main.js"></script>
+</body></html>
