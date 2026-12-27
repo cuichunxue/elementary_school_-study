@@ -9,17 +9,17 @@ const TOOLS={
  wire:{n:'ワイヤー',use:'ガタガタの{歯|は}を ならべる'}
 };
 const HUM=['i','i','c','m','m','m'],ADULT=['i','i','c','p','p','m','m'];// 8さいごろ24本／おとな28本
-const P=(o)=>Object.assign({head:{c:[0,2.2,-4],r:[5.3,6.3,5]},pat:0,second:'#ffffff',up:HUM,low:HUM,tint:[1,1,1],gum:'#f0808c',lip:'#e08579',eyes:[[-1.95,5.15,1.22],[1.95,5.15,1.22]],iris:'#5a3a22',slit:0,bg:['#8fe3ea','#2fa9c4'],prob:{},song:'clinic',extra(){}},o);
+const P=(o)=>Object.assign({head:{c:[0,2.2,-4],r:[5.3,6.3,5]},pat:0,second:'#ffffff',up:HUM,low:HUM,tint:[1,1,1],gum:'#f0808c',lip:'#de7088',eyes:[[-1.95,5.15,1.22],[1.95,5.15,1.22]],iris:'#5a3a22',slit:0,bg:['#78e0ee','#2cbcda'],prob:{},song:'clinic',extra(){}},o);
 const PATIENTS={
- yuta:P({name:'ゆうた',age:8,tag:'{歯|は}みがき わすれんぼう',skin:'#ffc79b',hi:'おやつを たべて そのまま ねちゃった！',thanks:'つるつるだ！ せんせい、ありがとう！',ev:'sneeze',
-  prob:{plaque:.75,germ:3},extra(a){hair(a,'#3b2a20');bangs(a,'#3b2a20',[[-4.2,-.5,2],[-3.3,.55,1.7],[-2.4,-.35,1.9],[-1.5,.5,1.5],[-.6,-.45,1.9],[.4,.35,2.1],[1.3,-.4,1.6],[2.2,.5,1.8],[3.1,-.3,1.7],[4.1,.5,2]]);for(let i=0;i<5;i++){const t=(i-2)*.45;a('cone',M.aim([Math.sin(t)*3.9,9.2+Math.cos(t),-3.4],[Math.sin(t)*1.5+.3,1,0],[1.1,1.2,1]),'#3b2a20',0,[.4,0,0,0])}ears(a,'#ffc79b');brow(a,'#33231a')}}),
- mio:P({name:'みお',age:8,tag:'カチカチの{歯石|しせき}',skin:'#ffd9b8',iris:'#3c5a8c',bg:['#ffd0dc','#f0799c'],hi:'ブラシで こすっても とれないの…',thanks:'カチカチが なくなった！ うれしい！',ev:'sneeze',
-  prob:{plaque:.55,germ:2,tartar:11},extra(a){hair(a,'#7a3f22');for(const s of[-1,1]){a('o',M.trs(s*6.4,4.6,-4.6,0,0,s*.35,1.5,2.7,1.4),'#7a3f22',0,[.4,0,0,0]);a('o',M.trs(s*5.6,6.9,-3.9,0,0,0,.75),'#ffd23e',0,[.8,0,0,0])}for(let i=-3;i<=3;i++)a('o',M.trs(i*1.12,7.4-Math.abs(i)*.18,-.75-Math.abs(i)*.32,.25,0,i*.08,.78,1.25,.6),'#7a3f22',0,[.4,0,0,0]);ears(a,'#ffd9b8');brow(a,'#7a3f22')}}),
- gen:P({name:'げんじい',age:70,up:ADULT,low:ADULT,tag:'むし{歯|ば}が かくれている',skin:'#f3bd92',iris:'#5a4630',bg:['#ffe3a0','#ef9d3d'],hi:'あまい まんじゅうが だいすきでのう',thanks:'これで おせんべいも バリバリじゃ！',ev:'sneeze',tint:[1,.97,.9],
-  prob:{plaque:.6,germ:3,tartar:6,cav:2},extra(a){ears(a,'#f3bd92');for(const s of[-1,1]){for(let i=0;i<4;i++)a('o',M.trs(s*(5+.2*i),4.4+i*.95,-4.4-i*.2,0,0,0,1.05-.1*i),'#f4f4f4',0,[.15,0,0,0]);a('o',M.trs(s*1.95,6.9,.35,.1,0,-s*.2,1.35,.42,.4),'#ffffff',0,[.15,0,0,0]);a('o',M.trs(s*1.15,3.55,1.35,.1,0,s*.3,1.45,.42,.45),'#ffffff',0,[.15,0,0,0]);a('tor',M.trs(s*1.95,5.15,1.5,0,s*.18,0,1.45),'#34404d',0,[1,0,0,0])}a('cyl',M.trs(0,5.35,1.65,0,0,1.57,.1,.62,.1),'#34404d',0,[1,0,0,0])}}),
- riku:P({name:'りく',age:7,tag:'ぐらぐらの{乳歯|にゅうし}',skin:'#e8a877',iris:'#2f6b45',bg:['#c9f08a','#5cb85a'],hi:'まえばが ぐらぐら するんだ',thanks:'おとなの{歯|は}が でてきた！ すごい！',ev:'sneeze',
-  prob:{plaque:.55,germ:3,stuck:'baby',cav:1},extra(a){hair(a,'#1f1b1e');a('o',M.trs(0,8.3,-2.6,.25,0,0,5.2,1.5,4),'#e4473f',0,[.3,0,0,0]);a('o',M.trs(0,7.8,1.2,.12,0,0,3.9,.32,2.4),'#c23830',0,[.3,0,0,0]);a('o',M.trs(0,9.7,-2.7,0,0,0,.5),'#ffffff',0,[.4,0,0,0]);ears(a,'#e8a877');brow(a,'#1f1b1e',6.75)}}),
- hana:P({name:'はな',age:9,tag:'ガタガタの{歯|は}ならび',skin:'#ffdcc0',iris:'#7a4a9a',bg:['#dcc6ff','#9a73e0'],hi:'きれいに わらえるように なりたいな',thanks:'みて！ まっすぐに なったよ！',ev:'sneeze',
+ yuta:P({name:'ゆうた',age:8,tag:'{歯|は}みがき わすれんぼう',skin:'#ffc0a8',hi:'おやつを たべて そのまま ねちゃった！',thanks:'つるつるだ！ せんせい、ありがとう！',ev:'sneeze',
+  prob:{plaque:.75,germ:3},extra(a){hair(a,'#3b2a20');bangs(a,'#3b2a20',[[-4.2,-.5,2],[-3.3,.55,1.7],[-2.4,-.35,1.9],[-1.5,.5,1.5],[-.6,-.45,1.9],[.4,.35,2.1],[1.3,-.4,1.6],[2.2,.5,1.8],[3.1,-.3,1.7],[4.1,.5,2]]);for(let i=0;i<5;i++){const t=(i-2)*.45;a('cone',M.aim([Math.sin(t)*3.9,9.2+Math.cos(t),-3.4],[Math.sin(t)*1.5+.3,1,0],[1.1,1.2,1]),'#3b2a20',0,[.4,0,0,0])}ears(a,'#ffc0a8');brow(a,'#33231a')}}),
+ mio:P({name:'みお',age:8,tag:'カチカチの{歯石|しせき}',skin:'#ffd2c0',iris:'#3c5a8c',bg:['#ffd0dc','#f0799c'],hi:'ブラシで こすっても とれないの…',thanks:'カチカチが なくなった！ うれしい！',ev:'sneeze',
+  prob:{plaque:.55,germ:2,tartar:11},extra(a){hair(a,'#7a3f22');for(const s of[-1,1]){a('o',M.trs(s*6.4,4.6,-4.6,0,0,s*.35,1.5,2.7,1.4),'#7a3f22',0,[.4,0,0,0]);a('o',M.trs(s*5.6,6.9,-3.9,0,0,0,.75),'#ffd23e',0,[.8,0,0,0])}for(let i=-3;i<=3;i++)a('o',M.trs(i*1.12,7.4-Math.abs(i)*.18,-.75-Math.abs(i)*.32,.25,0,i*.08,.78,1.25,.6),'#7a3f22',0,[.4,0,0,0]);ears(a,'#ffd2c0');brow(a,'#7a3f22')}}),
+ gen:P({name:'げんじい',age:70,up:ADULT,low:ADULT,tag:'むし{歯|ば}が かくれている',skin:'#f3b69e',iris:'#5a4630',bg:['#ffe3a0','#ef9d3d'],hi:'あまい まんじゅうが だいすきでのう',thanks:'これで おせんべいも バリバリじゃ！',ev:'sneeze',tint:[1,.97,.9],
+  prob:{plaque:.6,germ:3,tartar:6,cav:2},extra(a){ears(a,'#f3b69e');for(const s of[-1,1]){for(let i=0;i<4;i++)a('o',M.trs(s*(5+.2*i),4.4+i*.95,-4.4-i*.2,0,0,0,1.05-.1*i),'#f4f4f4',0,[.15,0,0,0]);a('o',M.trs(s*1.95,6.9,.35,.1,0,-s*.2,1.35,.42,.4),'#ffffff',0,[.15,0,0,0]);a('o',M.trs(s*1.15,3.55,1.35,.1,0,s*.3,1.45,.42,.45),'#ffffff',0,[.15,0,0,0]);a('tor',M.trs(s*1.95,5.15,1.5,0,s*.18,0,1.45),'#34404d',0,[1,0,0,0])}a('cyl',M.trs(0,5.35,1.65,0,0,1.57,.1,.62,.1),'#34404d',0,[1,0,0,0])}}),
+ riku:P({name:'りく',age:7,tag:'ぐらぐらの{乳歯|にゅうし}',skin:'#e8a27e',iris:'#2f6b45',bg:['#c9f08a','#5cb85a'],hi:'まえばが ぐらぐら するんだ',thanks:'おとなの{歯|は}が でてきた！ すごい！',ev:'sneeze',
+  prob:{plaque:.55,germ:3,stuck:'baby',cav:1},extra(a){hair(a,'#1f1b1e');a('o',M.trs(0,8.3,-2.6,.25,0,0,5.2,1.5,4),'#e4473f',0,[.3,0,0,0]);a('o',M.trs(0,7.8,1.2,.12,0,0,3.9,.32,2.4),'#c23830',0,[.3,0,0,0]);a('o',M.trs(0,9.7,-2.7,0,0,0,.5),'#ffffff',0,[.4,0,0,0]);ears(a,'#e8a27e');brow(a,'#1f1b1e',6.75)}}),
+ hana:P({name:'はな',age:9,tag:'ガタガタの{歯|は}ならび',skin:'#ffd6c8',iris:'#7a4a9a',bg:['#dcc6ff','#9a73e0'],hi:'きれいに わらえるように なりたいな',thanks:'みて！ まっすぐに なったよ！',ev:'sneeze',
   prob:{plaque:.6,germ:3,tartar:6,crook:8},extra(a){hair(a,'#e0a030');for(const s of[-1,1])a('o',M.trs(s*5,2.2,-4.8,0,0,s*.1,1.5,5.2,1.7),'#e0a030',0,[.45,0,0,0]);for(let i=-3;i<=3;i++)a('o',M.trs(i*1.15,7.5-Math.abs(i)*.24,-.75-Math.abs(i)*.32,.25,0,-i*.12,.8,1.1,.6),'#e0a030',0,[.45,0,0,0]);a('tor',M.trs(0,8.5,-2.6,.35,0,0,4.5,2.1,3),'#ff5f8f',0,[.7,0,0,0]);brow(a,'#b57a1e')}}),
  wani:P({name:'ワニきち',tag:'{魚|さかな}が はさまった！',skin:'#5fae4a',second:'#e6e8a0',pat:1,lip:'#4d9440',gum:'#ef7f86',iris:'#f0c020',slit:1,song:'wild',bg:['#bff0c0','#2f9c78'],head:{c:[0,1.4,-4],r:[5.8,5.6,5]},eyes:[[-2.7,6.6,1.3,.1],[2.7,6.6,1.3,.1]],
   up:['k','k','k','k','k','k'],low:['k','k','k','k','k','k'],hi:'グワ〜 なにか ひっかかってるワニ',thanks:'スッキリ！ たべないで おいてやるワニ！',ev:'snap',
@@ -41,7 +41,7 @@ const PATIENTS={
 function hair(a,c){a('o',M.trs(0,5.6,-5.1,.12,0,0,5.75,4.9,4.9),c,0,[.4,0,0,0])}
 function bangs(a,c,L){for(const[x,k,h]of L){const y=8.1-Math.abs(x)*.1,z=.25-Math.pow(Math.abs(x)/4.6,2.6)*2.4;a('cone',M.aim([x,y,z],[k,-1,.12],[.78,h*.8,.5]),c,0,[.16,0,.04,0])}}
 function ears(a,c){for(const s of[-1,1]){a('o',M.trs(s*5.25,3.6,-3.9,0,s*.4,0,.75,1.15,.5),c,0,[.15,0,0,0]);}}
-function brow(a,c,y=6.85){for(const s of[-1,1])a('box',M.trs(s*1.95,y-.12*(C.sm||0),.3,.1,s*.12,-s*.13,1.05,.2,.22),c,0,[.2,0,0,0])}
+function brow(a,c,y=6.85){for(const s of[-1,1])a('box',M.trs(s*1.95,y,.3,.1,s*.12,-s*.13,1.05,.2,.22),c,0,[.2,0,0,0])}
 
 const WORLDS=[
  {n:'はいしゃさん たいけん',s:'ともだちの{口|くち}を ピカピカに',c:'#19aebf'},

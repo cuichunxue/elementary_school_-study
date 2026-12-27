@@ -2,7 +2,7 @@
 
 小学1〜6年生が遊びながら学べるゲームを24本集めたサイトです。学年と教科でゲームを選べます。日替わりの「きょうの1本」と「おまかせ」もあります。
 
-ゲームは [Mini Game Arcade](https://cuichunxue.github.io/Mini_game/#/find?k=a) の「小学生の学習」カテゴリの10本（`cuichunxue/Mini_game` の `add-game-portal` ブランチ、コミット `ef6ffaf` から無改変でコピー）と、作者の claude.ai アーティファクトからコピーした14本です（`cake-shop-king` は、開店準備・家賃・黒字メーター・お金の流れの図をこのリポジトリで追加。`english-typing-king` は、待ち時間の短縮・画面キーボード・級・60秒モードを追加。`dentist-king` は、治療後の笑顔の場面を作り直し、診察後も画面が青暗いままになる不具合を修正。ほかは無改変）。
+ゲームは [Mini Game Arcade](https://cuichunxue.github.io/Mini_game/#/find?k=a) の「小学生の学習」カテゴリの10本（`cuichunxue/Mini_game` の `add-game-portal` ブランチ、コミット `ef6ffaf` から無改変でコピー）と、作者の claude.ai アーティファクトからコピーした14本です（`cake-shop-king` は、開店準備・家賃・黒字メーター・お金の流れの図をこのリポジトリで追加。`english-typing-king` は、待ち時間の短縮・画面キーボード・級・60秒モードを追加。`dentist-king` は、治療後の歯並びと色を整え、診察後も画面が青暗いままになる不具合を修正。ほかは無改変）。
 
 ## 動かす
 

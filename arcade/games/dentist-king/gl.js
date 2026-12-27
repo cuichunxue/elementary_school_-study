@@ -37,6 +37,8 @@ const SHAPE={
  p(d){const p=sup(d,2.9),t=(p[1]+1)/2,b=Math.exp(-3*p[0]*p[0]-7*(Math.abs(p[2])-.5)**2);return[p[0]*(.86+.15*smooth(0,.6,t)),p[1]*.95+smooth(.6,1,t)*(.24*b-.08),p[2]*(.92+.1*Math.sin(t*3.1))]},
  k(d){const p=sup(d,2.15),t=(p[1]+1)/2,k=1-.84*Math.pow(t,1.15);return[p[0]*k,p[1],p[2]*k-.32*t*t]},
  b(d){const p=sup(d,2.5),t=(p[1]+1)/2;return[p[0]*(1-.35*t*t),p[1]+.12*Math.cos(p[0]*6.5)*smooth(.4,1,t),p[2]*(1-.7*t)]},
+ // ならんだ きれいな歯：角の丸い四角
+ q(d){const p=sup(d,3.4),t=(p[1]+1)/2;return[p[0]*(.9+.1*smooth(0,.55,t)),p[1],p[2]]},
  o(d){return[d[0],d[1],d[2]]}
 };
 // 彫刻した歯（teeth.js）を形として登録。R付きは左右反転
@@ -160,7 +162,7 @@ float ndl=dot(N,uL),df=max(0.,(ndl+wr)/(1.+wr))*mix(.45,1.,sh);vec3 H=normalize(
 vec3 am=mix(vec3(.4,.27,.28),vec3(.46,.54,.62),N.y*.5+.5);vec3 r=c*(df*vec3(1.18,1.1,1.)+am)*ao+sp+em;r+=fr*c*.35;if(rf>0.)r=mix(r,env(reflect(-E,N)),rf*(.35+.65*fr));if(m==1){vec3 R=reflect(-E,N);float wx=smoothstep(.0,.07,R.x)*smoothstep(.52,.42,R.x),wy=smoothstep(.16,.26,R.y)*smoothstep(.78,.66,R.y);float win=wx*wy*(1.-.55*smoothstep(.02,.0,abs(R.x-.25)));r+=win*gl*gl*gl*(.26+.4*uQ.z)*vec3(1.,1.02,1.05);r+=vec3(.1,.035,.02)*smoothstep(.55,.0,ndl)*ao*(1.-smoothstep(.3,.6,1.-gl));}
 if(uDim>0.){float k=mix(1.,mix(.16,1.15,inS),uDim);r*=mix(vec3(1.),vec3(.65,.75,1.2),(1.-inS)*uDim)*k;}
 if(uFog.w>0.)r=mix(r,pow(uFog.rgb,vec3(2.2)),1.-exp(-max(0.,-w.z)*uFog.w));
-r=r*(1.+r*.12)/(1.+r*.42)*1.18;o=vec4(pow(clamp(r,0.,1.),vec3(.4545)),1.);}`;
+if(uHole.x>2.)r*=vec3(1.,.91,1.1);r=r*(1.+r*.12)/(1.+r*.42)*1.18;o=vec4(pow(clamp(r,0.,1.),vec3(.4545)),1.);}`;
 const VSH=`layout(location=0)in vec3 a;uniform mat4 uVP,uM;void main(){gl_Position=uVP*uM*vec4(a,1.);}`,FSH=`void main(){}`;
 const VSP=`layout(location=0)in vec2 a;layout(location=1)in vec4 p;layout(location=2)in vec4 c;layout(location=3)in vec2 k;uniform mat4 uV,uPr;uniform vec2 uBend;out vec2 u;out vec4 C;flat out float t;void main(){u=a;C=c;t=k.x;float s=sin(k.y),q=cos(k.y);vec3 w=p.xyz;w.xy+=uBend*w.z*w.z*.001;vec4 v=uV*vec4(w,1.);v.xy+=mat2(q,s,-s,q)*a*p.w;gl_Position=uPr*v;}`;
 const FSP=`in vec2 u;in vec4 C;flat in float t;out vec4 o;void main(){float ad=t>=10.?1.:0.,k=t-ad*10.,r=length(u),a;vec3 c=C.rgb;if(k<.5)a=pow(max(0.,1.-r),2.);else if(k<1.5){vec2 q=abs(u);a=max(0.,1.-r)*(.12/(q.x*3.+.05)*max(0.,1.-q.y)+.12/(q.y*3.+.05)*max(0.,1.-q.x));a=min(a,1.6);}else if(k<2.5){a=smoothstep(1.,.92,r)*(.14+.75*smoothstep(.6,1.,r))+smoothstep(.25,.12,length(u-vec2(-.35,.4)));a=min(a,1.);}else if(k<3.5)a=smoothstep(1.,.2,r)*.6;else if(k<4.5)a=smoothstep(1.,.7,r);else a=smoothstep(1.,.93,r)*smoothstep(.76,.86,r);a*=C.a;o=vec4(c*a,a*(1.-ad));}`;
